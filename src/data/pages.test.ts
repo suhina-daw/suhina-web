@@ -4,7 +4,7 @@ import { legacyGuideUrl, pageUrl, resolvePage } from './pages.ts'
 
 test('static entry points resolve on direct visits and directory index URLs', () => {
   assert.equal(resolvePage('/'), 'home')
-  for (const page of ['guide', 'settings', 'shortcuts'] as const) {
+  for (const page of ['guide', 'settings', 'shortcuts', 'report'] as const) {
     for (const path of [`/${page}`, `/${page}/`, `/${page}/index.html`]) {
       assert.equal(resolvePage(path), page)
     }

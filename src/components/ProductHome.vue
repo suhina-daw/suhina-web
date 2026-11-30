@@ -64,11 +64,11 @@ const base = import.meta.env.BASE_URL
       </template>
     </HomeChapter>
 
-    <HomeChapter id="plug-ins" title="Bring your plug-ins along." ruled>
+    <HomeChapter id="plug-ins" title="Bring your plug-ins along." ruled stacked>
       <p>Use CLAP, VST3 and VST2 instruments and effects in a separate plug-in host. Supported plug-ins receive the song's tempo and playback position.</p><p class="note">Experimental ARA support lets compatible editors work with Arrangement audio clips. Compatibility and the wider ARA workflow are still being developed.</p>
     </HomeChapter>
 
-    <HomeChapter id="import" title="A new place for an old project.">
+    <HomeChapter id="import" title="A new place for an old project." stacked>
       <p>Open existing .als and .flp projects, bring in audio and MIDI, and save your work in Suhina's own project format.</p><p class="note">DAWproject files come next. Project import is evolving. Not every imported device or feature is reproduced; what was left out is named in the import's warnings. Try your material and tell us what needs work.</p>
     </HomeChapter>
 
@@ -80,7 +80,7 @@ const base = import.meta.env.BASE_URL
     <HomeChapter id="download" title="Early days. Real things to try.">
       <p>Open projects. Launch clips. Edit audio and MIDI. Explore the sample map. Work with plug-ins and connect an agent.</p><p class="note">Expect unfinished workflows, changing behavior and bugs. Start with copies of your projects. These are nightly development builds, not a stable release.</p>
       <template #after>
-      <ul class="rows platforms"><li v-for="download in downloads" :key="download.name"><a :href="`${repository}/releases/download/nightly/${download.file}`"><b>{{ download.name }}</b><span>{{ download.detail }}</span></a></li></ul>
+      <ul class="rows platforms"><li v-for="download in downloads" :key="download.name"><a :href="`${repository}/releases/download/nightly/${download.file}`"><b>{{ download.name }}</b><span>{{ download.detail }}</span><em class="platform-cta">Download ↓</em></a></li></ul>
       <div class="download-notes note"><p>Unpack the archive and keep the app, command-line tool and plug-in host together. The builds are unsigned; Windows and macOS may warn before opening. Linux needs ALSA.</p><p><a class="link" :href="`${repository}/releases/tag/nightly`" target="_blank" rel="noreferrer">Build notes &amp; checksums</a><br><a class="link" :href="`${repository}/actions/workflows/test-build.yml`" target="_blank" rel="noreferrer">Looking for a PR test build?</a></p></div>
       </template>
     </HomeChapter>
@@ -123,7 +123,9 @@ const base = import.meta.env.BASE_URL
 .platforms li:last-child a { border-bottom: 1px solid var(--line); }
 .platforms b { font-size: clamp(32px, 4.6vw, 72px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .platforms span { color: var(--muted); }
+.platform-cta { font-style: normal; font-size: 14px; font-weight: 600; justify-self: start; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); transition: background .15s, color .15s, border-color .15s; }
 .platforms a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.platforms a:hover .platform-cta { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .download-notes { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: var(--gutter); }
 .download-notes .link { color: var(--ink); }
 
