@@ -4,8 +4,35 @@ export const BUILD_LINE_REGEX =
 export const DISCORD_USERNAME_REGEX = /^(?!.*\.\.)[a-z0-9_.]{2,32}$/
 export const SIMPLE_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export const MAX_SCREENSHOT_COUNT = 3
+export const MAX_SCREENSHOT_BYTES = 5 * 1024 * 1024
+export const ALLOWED_SCREENSHOT_TYPES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+])
+
+export type RequestMode = 'bug' | 'feature' | 'question'
 export type ReportOs = 'windows' | 'macos' | 'linux' | 'other'
 export type ContactChoice = 'none' | 'email' | 'discord'
+
+export function validateScreenshotSelection(files: readonly File[]): string | null {
+  if (files.length > MAX_SCREENSHOT_COUNT) {
+    return `You can attach at most ${MAX_SCREENSHOT_COUNT} screenshots.`
+  }
+  for (const file of files) {
+    if (file.size === 0) {
+      return 'Empty image files cannot be attached.'
+    }
+    if (file.size > MAX_SCREENSHOT_BYTES) {
+      return 'Each screenshot must be at most 5 MB.'
+    }
+    if (file.type && !ALLOWED_SCREENSHOT_TYPES.has(file.type)) {
+      return 'Only PNG, JPEG, and WebP screenshots are allowed.'
+    }
+  }
+  return null
+}
 
 export function parsePrefillBuild(search: string): string {
   const raw = new URLSearchParams(search).get('build')
