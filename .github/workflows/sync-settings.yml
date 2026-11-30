@@ -57,6 +57,9 @@ jobs:
         run: npm test
       - if: steps.changes.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.retry_publish)
         run: npm run build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_REPORT_API_BASE: ${{ vars.VITE_REPORT_API_BASE }}
       - name: Record the validated source update
         if: steps.changes.outputs.changed == 'true'
         run: |
