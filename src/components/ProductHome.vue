@@ -64,14 +64,14 @@ const base = import.meta.env.BASE_URL
       </template>
     </HomeChapter>
 
-    <HomeChapter id="plug-ins" title="Bring your plug-ins along." ruled>
+    <HomeChapter id="plug-ins" title="Bring your plug-ins along." ruled stacked>
       <p>Use CLAP, VST3 and VST2 instruments and effects in a separate plug-in host. Supported plug-ins receive the song's tempo and playback position.</p><p class="note">Experimental ARA support lets compatible editors work with Arrangement audio clips. Compatibility and the wider ARA workflow are still being developed.</p>
       <template #after>
       <figure class="section-shot"><AppShot name="suhina-plugin-manager" alt="Suhina's Plug-in manager: scanned plug-ins filtered by type, format and vendor, each with its version and whether it is enabled" :width="1176" :height="762" sizes="(min-width: 1000px) 58vw, 100vw" /><figcaption>The Plug-in manager scans your plug-in folders. Filter by type, format or vendor and choose which ones Suhina offers.</figcaption></figure>
       </template>
     </HomeChapter>
 
-    <HomeChapter id="import" title="A new place for an old project.">
+    <HomeChapter id="import" title="A new place for an old project." stacked>
       <p>Open existing .als and .flp projects, bring in audio and MIDI, and save your work in Suhina's own project format.</p><p class="note">DAWproject files come next. Project import is evolving. Not every imported device or feature is reproduced; what was left out is named in the import's warnings. Try your material and tell us what needs work.</p>
       <template #after>
       <figure class="section-shot"><AppShot name="suhina-missing-files" alt="Suhina's Missing files window: the samples a project could not find, with a folder to search and a Locate button for each one" :width="1920" :height="1032" sizes="(min-width: 1000px) 58vw, 100vw" /><figcaption>Samples moved since the project was saved? Search a folder or locate each file, and Suhina relinks them.</figcaption></figure>
@@ -120,7 +120,7 @@ const base = import.meta.env.BASE_URL
 .hero-media img { width: 100%; max-height: 52vh; object-fit: cover; object-position: top; }
 .command code { display: block; font-size: clamp(18px, 3.2vw, 44px); letter-spacing: -.02em; overflow-wrap: anywhere; }
 
-.section-shot { grid-column: 2 / -1; margin: clamp(8px, 2vw, 24px) 0 0; }
+.section-shot { grid-column: 2 / -1; margin: 0; }
 .section-shot img { border: 1px solid var(--line); }
 .section-shot figcaption { margin-top: 12px; font-size: 14px; color: var(--olive); }
 
