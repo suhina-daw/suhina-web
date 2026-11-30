@@ -50,9 +50,9 @@ test('a page whose shape changed fails instead of publishing without content', (
 
 test('the sitemap lists every published page and robots.txt points to it', () => {
   const sitemap = sitemapXml()
-  for (const url of ['https://suhina.org/', 'https://suhina.org/guide/', 'https://suhina.org/settings/', 'https://suhina.org/shortcuts/']) {
+  for (const url of ['https://suhina.org/', 'https://suhina.org/guide/', 'https://suhina.org/settings/', 'https://suhina.org/shortcuts/', 'https://suhina.org/report/']) {
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), url)
   }
-  assert.equal(sitemap.match(/<url>/g)?.length, 4)
+  assert.equal(sitemap.match(/<url>/g)?.length, 5)
   assert.match(robotsTxt(), /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/suhina\.org\/sitemap\.xml\n$/)
 })

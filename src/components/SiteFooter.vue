@@ -12,7 +12,7 @@ const daw = 'https://github.com/suhina-daw/suhina-daw'
   </div>
   <nav class="footer-links" aria-label="Community and contributing">
     <div><h2>Community</h2><a href="https://discord.gg/rgwp4DDNsU" target="_blank" rel="noreferrer">Discord</a><a href="https://www.reddit.com/r/suhina/" target="_blank" rel="noreferrer">r/suhina on Reddit</a></div>
-    <div><h2>Help improve the guide</h2><a :href="`${daw}/issues`" target="_blank" rel="noreferrer">Settings &amp; shortcuts</a><a href="https://github.com/suhina-daw/suhina-web/issues" target="_blank" rel="noreferrer">Website feedback</a></div>
+    <div><h2>Help improve the guide</h2><a :href="`${base}report/`">Report a bug</a><a :href="`${daw}/issues`" target="_blank" rel="noreferrer">Settings &amp; shortcuts</a><a href="https://github.com/suhina-daw/suhina-web/issues" target="_blank" rel="noreferrer">Website feedback</a></div>
     <div><h2>Contribute</h2><a :href="`${daw}/blob/main/CONTRIBUTING.md`" target="_blank" rel="noreferrer">To Suhina</a><a href="https://github.com/suhina-daw/suhina-web" target="_blank" rel="noreferrer">To the website</a></div>
   </nav>
 </footer>
