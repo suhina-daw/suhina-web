@@ -33,8 +33,10 @@ test('inferOsFromBuild extracts platform from valid build lines', () => {
   assert.equal(inferOsFromBuild('invalid'), null)
 })
 
-test('reportApiUrl strips trailing slashes and appends /api/report', () => {
+test('reportApiUrl strips trailing slashes, falls back on empty string, and appends /api/report', () => {
   assert.equal(reportApiUrl(), 'https://report.suhina.org/api/report')
+  assert.equal(reportApiUrl(''), 'https://report.suhina.org/api/report')
+  assert.equal(reportApiUrl('   '), 'https://report.suhina.org/api/report')
   assert.equal(
     reportApiUrl('https://report.suhina.org/'),
     'https://report.suhina.org/api/report',

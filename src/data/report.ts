@@ -51,7 +51,8 @@ export function inferOsFromBuild(buildLine: string): ReportOs | null {
 }
 
 export function reportApiUrl(base?: string): string {
-  const cleaned = (base ?? 'https://report.suhina.org').trim().replace(/\/+$/, '')
+  const trimmed = (base ?? '').trim().replace(/\/+$/, '')
+  const cleaned = trimmed.length > 0 ? trimmed : 'https://report.suhina.org'
   return `${cleaned}/api/report`
 }
 
