@@ -17,7 +17,7 @@ export const features = [
 export const devices = [
   { name: 'FM Synth', detail: 'Six operators, 43 algorithms. Reads DX7 voices.' },
   { name: 'Sampler', detail: 'Sample, slice and grain playback.' },
-  { name: 'EQ', detail: 'Eight bands. Stereo, left/right or mid/side.' },
+  { name: 'EQ', detail: 'Up to 24 bands, each stereo, left, right, mid or side. Dynamic and spectral bands.' },
   { name: 'Compressor', detail: 'Soft knee, side-chain high-pass, dry/wet.' },
   { name: 'Multiband', detail: 'Three bands of upward and downward dynamics.' },
   { name: 'Limiter', detail: 'Brickwall, with lookahead.' },

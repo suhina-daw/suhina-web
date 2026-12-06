@@ -87,7 +87,9 @@ Contribute disclosure. No deployment is part of this task.
 Added with the redesign and checked against DAW main on 2026-11-13; recheck before changing them:
 
 - Devices: the list is the devices marked done in the DAW's `ROADMAP.md` (Built-in effects and
-  instruments). The SDK sentence follows the DAW README's Contributing section.
+  instruments). The SDK sentence follows the DAW README's Contributing section. The EQ line was
+  rechecked against DAW main `60b371c` on 2026-12-04 (up to 24 bands, each placed, Dynamic and
+  Spectral bands).
 - Themes: the copy follows `ROADMAP.md` (What works now, the theme entries). The screenshots are
   the DAW's `docs/design/reference/theme-*.png`, converted to WebP in `public/assets/product/`.
   The `*-minimal-v3.png` files there are design mockups (see the DAW's `ATTRIBUTION.md`) and must
