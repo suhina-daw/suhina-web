@@ -10,7 +10,7 @@
       "context": "Select one or more track headers first. Text fields and the piano roll keep their own keyboard focus. If an older keymap already assigns F2 to another window action, that binding is preserved and the color window starts unbound; use More colors in the track menu or assign a shortcut in Settings.",
       "whenToUse": "Color related tracks together or reuse a color while arranging the project.",
       "platformNotes": "F2 is the default on Windows, Linux and macOS. Some keyboards require Fn with F2 to send the function key.",
-      "sourceFingerprint": "80358f60068a1906a33948fae446e652586eccb6fadb5d3eec4faf7c7efdecbc",
+      "sourceFingerprint": "1045083666ec425aa95f92f72647ac09ef5d85eefd3c5fbd8d5f60e90058acf2",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -74,7 +74,7 @@
       "context": "Available without an open project.",
       "whenToUse": "Start another idea without closing the application.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "0d9560af58e63ec916bf499affe75d330aff8884670d2f2fdf563517647547f3",
+      "sourceFingerprint": "fc1d91ae49c3ae8037e013c85da358fdd7722d666dd629b90f02ceaa86737830",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -147,7 +147,7 @@
       "context": "Available without an open project; opening behavior also depends on the General project-opening setting.",
       "whenToUse": "Return to a saved project.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "2ba04d0e499b8d7dd9da79b09b3981c6deeadde28f83ea72001db404ca99d346",
+      "sourceFingerprint": "709111a05f77acfa5dece19440adc07c33d535c87b00f96f7bb7b5fa91d5eb37",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -220,7 +220,7 @@
       "context": "Requires an open project.",
       "whenToUse": "Keep the edits you have just made.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "1d6a69ff400677fb9790863c7570fb25e6b333f70ed0ad5a50de96eb058fbe5f",
+      "sourceFingerprint": "0210e0d5069a7390f0c3077c84bbf795c9e7d6dc5a88d6480149a1c00ecb0e0f",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -293,7 +293,7 @@
       "context": "Requires an open project.",
       "whenToUse": "Keep a separate version before trying a different arrangement.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "298fdc977a572d1ebe7543dd4086b9eeea51b3c252aeaa8ce75bed896ca46a3e",
+      "sourceFingerprint": "962f429fd59fec6533f15e265d685be136e3afba584278dc3e85e28582d73be4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -375,7 +375,7 @@
       "context": "Requires an open project. No key is assigned by default; bind one in Settings → Shortcuts.",
       "whenToUse": "Reuse your track and device setup in another project.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "66d5e6cc23055130b8680a65bb32072db23a74c29fee544a43df873adaea01aa",
+      "sourceFingerprint": "4c4354e0604db0a6c97b01aa61e035b1c169fe7548fd9f3e26567d0f5e622cb3",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -403,7 +403,7 @@
       "context": "Requires an open project; the playhead is the position moving through the song.",
       "whenToUse": "Listen to an edit, then stop without reaching for the transport controls.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b7f0ce6cc97ccfdcef48d1266377ea70313be40db303e4a9950a0fcc8d048fb1",
+      "sourceFingerprint": "120de44c9231266ee472d224b44d2d5e180e094bf2eeb3fbf8c5721559b66c86",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -467,7 +467,7 @@
       "context": "Available whenever a project is open; the notes go to the armed tracks.",
       "whenToUse": "Play or record notes without a MIDI keyboard.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "841840358490e163c98c4089b05645a98136fccc92ae41231ea68e4887373092",
+      "sourceFingerprint": "379d8d2beaa36b9426ae6379c4bd57130b010d886ae1d10615c35a2f5f67321e",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -540,7 +540,7 @@
       "context": "Available whenever a project is open; at least one track must be armed, or the status bar says so.",
       "whenToUse": "Start and stop an arrangement recording without reaching for the mouse.",
       "platformNotes": "Windows and Linux use F9 as it is; on macOS the function keys may need Fn, depending on the keyboard settings.",
-      "sourceFingerprint": "848317a1ae98003774c09669edee203e21034eaa776c52f56c33b319886706d4",
+      "sourceFingerprint": "512a0e637b0d2ff3d6e0163e130f9e1438449d1513f119bf5e2f561744350fb1",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -604,7 +604,7 @@
       "context": "Needs a selected MIDI or audio track; a return, group or main track is left as it is. It has no default key: give it one in Settings › Keys.",
       "whenToUse": "Choose which tracks record from the keyboard, then start recording with the record key.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "3e861e57930313cf8da3a583ad339118821b952de2023d90e01bb6a4c2022daf",
+      "sourceFingerprint": "3c035134e222e868466def0709761aece0df4648c0c57fbd9aaedc3627cd33c4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -632,7 +632,7 @@
       "context": "Requires an open project; text fields keep Tab while they accept keyboard input.",
       "whenToUse": "Move between launching clips and editing the song timeline.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "57d32d26c9c824c6a0905eaed5b20273a0ac31626bba803415ea320dc7a53128",
+      "sourceFingerprint": "6299bc47f4a5c4a12587379f8763e62e8ef6b661b31c017509b4976948fe6a62",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -696,7 +696,7 @@
       "context": "Requires an open project. No key is assigned by default; bind one in Settings → Shortcuts.",
       "whenToUse": "Go directly to the clip grid instead of toggling views.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "9ef67d9de54dd62ca21bff9422baa59221747f5aa8d8aa1b86d56fc09d6fc996",
+      "sourceFingerprint": "19bfa562d6bfa1cad8f49310f5eed428f3ca83b467c392bd5ffbafed5875c240",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -724,7 +724,7 @@
       "context": "Requires an open project. No key is assigned by default; bind one in Settings → Shortcuts.",
       "whenToUse": "Go directly to the timeline from another main view.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "f08e3388f7afff27aee29ac07acaade3db4d94ca4c58485a250e24656d4d5e6d",
+      "sourceFingerprint": "19a08a619707afb496d054d734b415223e625411973416d4a6cb22c7e628db76",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -752,7 +752,7 @@
       "context": "Available without an open project; key capture and text editing can temporarily keep the keyboard.",
       "whenToUse": "Change your audio device or find a preference.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "a43448a5dbc05c72a6b897710daf81bfe2e9f7ed43187e27965ba257dd7d2211",
+      "sourceFingerprint": "9b1a4184cfc7db0806de215698f570f830f2c0dca19580a5c84c57526181e168",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -825,7 +825,7 @@
       "context": "Requires an open project.",
       "whenToUse": "Make more room for the main view, then bring the detail area back.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "ce5b5c2a84cb323a6d8514790391c2528824477e457d2beeb93b7e28ed1ccceb",
+      "sourceFingerprint": "2732125d9536305644a9e4bcd529b9f740724303bdb6af19ab5807b4de66234e",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -898,7 +898,7 @@
       "context": "Requires an open project with a shown clip; without one this action does nothing.",
       "whenToUse": "Temporarily hide the clip editor while keeping the main view visible.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "36d6ea3e1c31b3800263e6b052ee2f6c070867366e37f870479e13f5549766f4",
+      "sourceFingerprint": "10be1d9f544a64ce87299cda5fdbf79818122689d7db2bc5d5486a03f71a7cd7",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -980,7 +980,7 @@
       "context": "Requires an open project. In mapping mode Delete removes an assignment and Escape leaves mapping mode.",
       "whenToUse": "Assign a convenient key to a frequently launched clip or scene.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "a8abcc0b138236b60c11544bf05c907e4a277449e7640c6696812966e0331ede",
+      "sourceFingerprint": "3d67771c6ae5738385bd1dd206bf0ef622cdac3f8dcee4652a4fe6e08909ada3",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1053,7 +1053,7 @@
       "context": "Draw-first changes this binding to Ctrl+Shift+B on Windows/Linux or Cmd+Shift+B on macOS, leaving Ctrl/Cmd+B for Duplicate.",
       "whenToUse": "Make room for editing, then reopen the browser to find a sound.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b723846356660cce7c74ce65f8c6dadb969b6a705d471d22853a63e6fc6863a0",
+      "sourceFingerprint": "5a714c55c18e5cc49fbf440ea861ba930be5d8555d2495d55182bc2c61527864",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1129,7 +1129,7 @@
       "context": "Available without an open project. It closes Settings and replaces the current search when you type.",
       "whenToUse": "Find a sample across the library without first choosing a browser category.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "466c084d8ca20fc10c9782c221a36135e32b82d842a484aa87bf8b86590de339",
+      "sourceFingerprint": "8cdae1e77a25eb307312a6329546ea8ed2d62535b4c07e64a806baafd7441a30",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1202,7 +1202,7 @@
       "context": "Needs an open project. The header above the field names the target track (or New track) and the bar where a sample would start. On a track that plays no notes, such as an audio track, instruments and MIDI effects are not listed.",
       "whenToUse": "Add an effect, an instrument or a sample you know by name without opening the browser, finding it and dragging it.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "d5aec0db7d8457c4fe5158e14bbccf4253ad1efd725ba627e0bf9c98e05fb892",
+      "sourceFingerprint": "e83b2a576253c2b96aac4ee1fe7b40fadba61b014fb78f2395a2d1a7b9517334",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1275,7 +1275,7 @@
       "context": "Available without an open project; opening it closes Settings.",
       "whenToUse": "Explore samples visually instead of searching by file name.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "053e8b82ab3fb72fe69823fc1690b2c42511127ad2863b0f13c23130b1ed89ec",
+      "sourceFingerprint": "0a9495487e7f30ba6390dee6ecd4280b4f4022208a6ca2b4ad79161a7c5858c4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1366,7 +1366,7 @@
       "context": "Available without an open project.",
       "whenToUse": "Keep the sample map available while working in the main song view.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "bf11a101d30ef1854f161abd884c96341ee3106b79144422b0ead0652ea5533f",
+      "sourceFingerprint": "261976139a1e3311febf9530cabf1cb34e6563dc74611bfd117a7123a1cbb9c5",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1448,7 +1448,7 @@
       "context": "Available without an open project. On macOS use Cmd+=; the alternate Ctrl+Plus binding is not delivered as Plus while Cmd is held.",
       "whenToUse": "Make controls easier to read on a high-resolution display.",
       "platformNotes": "On macOS use Cmd+=. Cmd+Plus is not emitted as Plus by the window. Windows and Linux also accept Ctrl+Plus as well as Ctrl+=.",
-      "sourceFingerprint": "0b3e364bdd9147bef093dc34805eb0a9472b94e049adc5796c6583259c2c1e1b",
+      "sourceFingerprint": "6fef25577b0b1fe0cc65cd919e7ae1636a26546fb4a5b5c6edeea55a4dea9208",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1545,7 +1545,7 @@
       "context": "Available without an open project; the zoom choice is saved in Settings.",
       "whenToUse": "Fit more interface content on a smaller screen.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "ccdff64a3974b74f4de368b0dd48da6d81c69d3a40fff0700576e52fa733720e",
+      "sourceFingerprint": "58b22f3ab53111ce28d3f5cb85dd97745e3cbcde6b7cf18ac0a84de17a833be9",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1618,7 +1618,7 @@
       "context": "Available without an open project.",
       "whenToUse": "Return to the normal interface size after experimenting with zoom.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "87f622ed760189118ef8f208cffa8abdfdfda01d8af5d6731af828df6db23639",
+      "sourceFingerprint": "9e5fe84548a13261512d66b9fd3c2eb455bb270ac59b4f552e9cd1358c1af7dc",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1691,7 +1691,7 @@
       "context": "Available without an open project, but the visible effect is on Arrangement audio clips. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Inspect a quiet recording's waveform without turning up its sound.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "d01521cab1c71af64531dbeab4fe31740193cb723c54219f9ca25824669572a2",
+      "sourceFingerprint": "fc4bf414cd8bd5890dd6ce36f4a20520e31090f80e753b861201e8b26bf694bd",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1773,7 +1773,7 @@
       "context": "Visible on audio clips in Arrangement; this changes the drawing, not the recorded samples. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Undo waveform magnification after inspecting a quiet passage.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "d50133544880809146a8c2d4edb45b22b38ee5bfacfc2ec99f37deaa0379be0c",
+      "sourceFingerprint": "a31a421658b2e2fe2520f8c12de1516ea4a606ec20d6372d6591bbfdf1df0ce1",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1855,7 +1855,7 @@
       "context": "Click the intended editor or device panel first. If the piano roll cannot act on notes, copying may fall through to a clip selection.",
       "whenToUse": "Reuse a phrase, clip or device setup elsewhere.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same. System clipboard events, including Windows Ctrl+Insert, Shift+Delete and Shift+Insert when delivered by the window, are normalized to Copy, Cut and Paste.",
-      "sourceFingerprint": "e8f40484cf5d88aa35fc2ec11929b9480ed75adb5731db20568296875290af5f",
+      "sourceFingerprint": "356aa3b8d944983b629b67d28d9f6e138b1fd491d61458ea07bded85b3db61bf",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -1928,7 +1928,7 @@
       "context": "Click the intended editor or device panel first. Cutting a Launcher slot's clip is not supported; copy and paste it instead.",
       "whenToUse": "Move a passage or device rather than leave a second copy.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same. System clipboard events, including Windows Ctrl+Insert, Shift+Delete and Shift+Insert when delivered by the window, are normalized to Copy, Cut and Paste.",
-      "sourceFingerprint": "ee8218ee90c33b16a478d273fbf81a99b2748e2be0d4bd8c3277ea9437148b5e",
+      "sourceFingerprint": "7cb69d4860ad12a163d6cc87c907e051825e3b71302167c69bdbc45095098da1",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2001,7 +2001,7 @@
       "context": "Requires copied material and a suitable target. Arrangement overlap follows audio/MIDI stacking settings. Suhina also puts text on the system clipboard because the window delivers Paste only for text clipboard content.",
       "whenToUse": "Place copied material at a chosen clip slot, track, note position or device position.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same. System clipboard events, including Windows Ctrl+Insert, Shift+Delete and Shift+Insert when delivered by the window, are normalized to Copy, Cut and Paste.",
-      "sourceFingerprint": "591d2a7d5628a0bc5ce3ee68bd372ce02b868368b1a41769544f2ba9ec988a23",
+      "sourceFingerprint": "88e70bf54cd185611e13b4fff17164ae26f2f9baf9b6fefd2a09ce78710324c6",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2074,7 +2074,7 @@
       "context": "Click the intended editor or device panel first. Launcher slot duplication is not supported. Arrangement overlaps follow stacking settings. Draw-first uses Ctrl/Cmd+B instead of Ctrl/Cmd+D.",
       "whenToUse": "Repeat a musical phrase or an effects chain without a separate paste step.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "9ac9f9a13b2ffd620850dd6c56f438d09b9ce2924da8eb1a03e204baea49c3be",
+      "sourceFingerprint": "7a60e4aa47e85a154cabda4c21684717facf5bddfc60477ce930af2dc2dfc109",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2147,7 +2147,7 @@
       "context": "Click the intended area first: the focused panel and selection decide what is removed.",
       "whenToUse": "Remove selected notes or an unwanted passage after confirming the correct area is focused.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "933d452f8a9dfb2f22b0acfd5ef80774bb64e11a528c97f8f7011566e25a4525",
+      "sourceFingerprint": "ee701c0bfdc0cbc1647ab61a8b9e3c075b2fab63e254284c5c3de8cfb6ec14d6",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2238,7 +2238,7 @@
       "context": "The clip action uses the Arrangement clip selection. It is separate from the piano roll's Mute tool.",
       "whenToUse": "Compare the song with and without a clip or selected device.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "a97af69b9d798b079acd0e5f1553c1385e211df1fd94315e53de6d3792cb9218",
+      "sourceFingerprint": "0fcbc018e10b61fc400fb2cf488c4aa7fb408ccf3758b9da55afc5e211198953",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2302,7 +2302,7 @@
       "context": "Click the device's header, the track header or the clip to choose the target; an empty Launcher slot has no clip to rename. In a plug-in's own window the key stays with the plug-in.",
       "whenToUse": "Give devices, tracks and clips meaningful names before the project grows.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "7661b6999ffe4b835e14fb4f77db1a349fe14cba0d57025bf0d1083055487bc5",
+      "sourceFingerprint": "31cb944064077e5b9e7a3c3d4608ef011a41d301ab4fea4b44021b1bb00dde2f",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2375,7 +2375,7 @@
       "context": "Requires an open project. With piano-roll focus the same key selects notes instead; after a click on a device, every device of its chain.",
       "whenToUse": "Select the Arrangement's clips before moving or copying them together, or every track before changing their volume, pan or color together.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "7af334866752180e040df6bd790910363af06d7e2825c860934da86195faf239",
+      "sourceFingerprint": "f91613e7eb1da503199f5e3baa38fa984dd179510e7549acd5dbe385e5b79950",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2448,7 +2448,7 @@
       "context": "Requires Arrangement material; click inside the clip where it should be split, or make a time selection first.",
       "whenToUse": "Separate a passage so you can edit or remove it independently.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "1f44d04295f6b5b94cb468d6c1fa68beaa13591b735acf4e5cd8cbfce480e473",
+      "sourceFingerprint": "5a0555fb06c26ab52cdc341038f91125ba3c71810c042038dcc407d001715f2d",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2521,7 +2521,7 @@
       "context": "Requires Arrangement clips or a time selection with material. A selected stack row limits the time selection to that row.",
       "whenToUse": "Turn several small edits into a single clip over a chosen passage.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "95d839d510aef60fd0a59e7eaebe8b71ffd4aa57e1d4e87160772b0fcce7c383",
+      "sourceFingerprint": "d9fbb9afce32bf84d5f740f54cdc3b170b77327d0cdc6eab7f00ac36ba713184",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2594,7 +2594,7 @@
       "context": "Device picks must sit next to each other on the same track. Without selected tracks or devices there is nothing to group. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Organize related tracks or package a sequence of devices together.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "99b63722de2e0cd3528440a0bc9f85315d62866074101e2e3d9e7621c9c6fae5",
+      "sourceFingerprint": "e8678dc3e9ccd05b79ea8cd25dbc5be5946a12c20d38f673f50f6671f9b0d913",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2667,7 +2667,7 @@
       "context": "Click the device group first; this shortcut does not ungroup tracks. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Return a simple device group to individual devices in the chain.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "dbc289744670c037ccd35b0fc8a871fb5f176f53629e08e8d298ee3c259e3095",
+      "sourceFingerprint": "522ae27d8543149ef99002c47b7bc4d99a04eea7514d11edac15d2a7c1cc2065",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2749,7 +2749,7 @@
       "context": "Requires an open project; the selected track determines the insertion position.",
       "whenToUse": "Add a lane for a recording or imported audio.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "259c663fff005075ca87b5eaf4ac37310fafecb6760ce147758d03a66b2b9f73",
+      "sourceFingerprint": "ec9eb97e865bb95da8e8d76ed04eee68ddd58c93ea930391df6a0b93eebe3076",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2822,7 +2822,7 @@
       "context": "Requires an open project; MIDI notes describe what to play rather than containing recorded sound.",
       "whenToUse": "Create another instrument part.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "5aab21709e160d08266e3d1004debbdb8f110208c5cb85626f51e9d737f56ff8",
+      "sourceFingerprint": "3ce94ad236897ab610a3cdd86518f7b7d3d5a374d3af18131ef4042cb8ad5448",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2897,6 +2897,88 @@
       }
     },
     {
+      "id": "track.addFaust",
+      "name": "Add a Faust device to the selected track",
+      "category": "Tracks",
+      "description": "Adds a Faust device to the selected track, asking for a .dsp source and treating it as an effect or an instrument as its role declaration says.",
+      "context": "Requires an open project and a selected track. The file must be a Faust .dsp; the selected track must be able to host the resulting device.",
+      "whenToUse": "Load a Faust effect or instrument without leaving the keyboard.",
+      "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
+      "sourceFingerprint": "bad3934a4cf633427757ee4f85cb9f24ee5575a25cf486103e953db1204b7178",
+      "helpStatus": "reviewed",
+      "bindings": {
+        "Select-first": {
+          "windows": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "linux": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "macos": [
+            [
+              "Cmd",
+              "Shift",
+              "F"
+            ]
+          ]
+        },
+        "Draw-first": {
+          "windows": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "linux": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "macos": [
+            [
+              "Cmd",
+              "Shift",
+              "F"
+            ]
+          ]
+        },
+        "Mouse-first": {
+          "windows": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "linux": [
+            [
+              "Ctrl",
+              "Shift",
+              "F"
+            ]
+          ],
+          "macos": [
+            [
+              "Cmd",
+              "Shift",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "id": "clip.insertMidi",
       "name": "Insert an empty MIDI clip over the time selection",
       "category": "Edit",
@@ -2904,7 +2986,7 @@
       "context": "Make a time selection that includes a MIDI track first. Audio tracks in the selection do not receive MIDI clips. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Prepare a blank note clip exactly over the passage you want to write.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "49434d088e7076cb072d4088444dd461074b6c18a2c154704531c6c62a1560ba",
+      "sourceFingerprint": "dbf4bff791646743761088fb86abf757676c30da66255f55060d86d2c8aa0134",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -2986,7 +3068,7 @@
       "context": "Requires an open project with an Arrangement timeline. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Reveal volume or device-parameter changes while editing the song.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "34389d29603f4b7c28cc4efb3d74ebfcb26c3a7088d238878dc5c38e0788684e",
+      "sourceFingerprint": "27c5e55553a454ba0e6de373aa4cbdba31aa7c590c989b7d495aa671889febe4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3050,7 +3132,7 @@
       "context": "Requires an audio clip selected in the Arrangement. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Ride a clip's level over time without automation, such as taming one loud word.",
       "platformNotes": "Windows and Linux use Alt. On macOS it is Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "81e53caef949c168779387bd0c479ac7dcaf38b150f3a23cb56215eb019c91c6",
+      "sourceFingerprint": "efa8b9b9cc25cf994c9dac477ce890a15d805b76a4569c4547b72e95b4827b19",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3123,7 +3205,7 @@
       "context": "Requires the Launcher and a selected clip slot. Piano-roll focus keeps its keys separate from slot navigation.",
       "whenToUse": "Start the slot selected with the arrow keys.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "24f8ef7ffb211ec37d388e5b278fe42d870d20d8c886bea637e984cf0d80fc7f",
+      "sourceFingerprint": "9ca3989cc473bfe84fc3cc74031f238bd4759e28a6e52840500f967629a23601",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3187,7 +3269,7 @@
       "context": "Click a Launcher slot first; with piano-roll focus Up moves selected notes instead.",
       "whenToUse": "Navigate vertically through clip choices without launching them.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "627260af9b206b585aa76e77288c7154254e13fa10aba4b42c245cd2a4c19e43",
+      "sourceFingerprint": "8f3d59b61c90e1a3a97ae1696782f5fe65d008e16c08bed97b8e6d5fbe0bc00d",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3251,7 +3333,7 @@
       "context": "Click a Launcher slot first; with piano-roll focus Down moves selected notes instead.",
       "whenToUse": "Move to the next Launcher row before launching its clip.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "c6fdcf05f6578ce8396c63233365626a4a9ee24f5a78155e6312dc8a962b4a19",
+      "sourceFingerprint": "f2cf8145ae041b39540a0c725c686c23f67e268319686373bbff6772e48530c3",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3315,7 +3397,7 @@
       "context": "Click a Launcher slot first; with piano-roll focus Left moves selected notes instead.",
       "whenToUse": "Choose a slot on the neighboring track.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "96667625f490689a6766210e96f1d15d2876df804ebf4fb7a927c429ca64a286",
+      "sourceFingerprint": "d2e36be5c63223331fc3f3f59d70e920a8e357259b0e9b884e05525b961c8f64",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3379,7 +3461,7 @@
       "context": "Click a Launcher slot first; with piano-roll focus Right moves selected notes instead.",
       "whenToUse": "Move across the Launcher grid to another track.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b9571fbe5977ed521a433db122d8b6dd00d935f02446a6a4dc08a330145f5738",
+      "sourceFingerprint": "5a1a4357943eb6b4fc5210a0f13638bb1912a479b5025d4681f3f874d9d4841a",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3443,7 +3525,7 @@
       "context": "The detail area must show a MIDI clip in the piano roll. Unlike the other piano-roll keys, a click to focus that editor is not required.",
       "whenToUse": "Tighten a recorded phrase using the quantise settings you last chose.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "643381c4ce333e5534a09dad5d5bc83c53aa1e49c46f39d61184691095988e6d",
+      "sourceFingerprint": "56c53ccdc78a154991d159d852709dbcb202f31e4a32c13c195269314889d9ff",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3516,7 +3598,7 @@
       "context": "Click the piano-roll note grid first. The same key outside that editor selects Arrangement clips.",
       "whenToUse": "Transpose or copy a whole note phrase.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "fbd26cd6a34c641ae7b1f5e081d9a273ba192221064a37571adfbae4614f4a53",
+      "sourceFingerprint": "680c89ffec66df1e2af34145c1bd7685b3bab0be1a92ef2600cd2be021d24bf3",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3589,7 +3671,7 @@
       "context": "Click the piano-roll note grid first; Escape has other uses elsewhere.",
       "whenToUse": "Clear a note selection before drawing or selecting another phrase.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "9d167a361c6b76783649b40908cbc445fb0fba53e4a9ac52ead8fc359e921873",
+      "sourceFingerprint": "7f89d53491f6ea8caa8934115afd21d19a2209e92e1f27f4b13216706bd94d5e",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3653,7 +3735,7 @@
       "context": "Click the piano roll and select notes first. Movement near the clip start is constrained so notes do not move before the start.",
       "whenToUse": "Shift a phrase earlier while keeping its rhythm together.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "605bba4c60896a5f68af2b0300ca4ae29255849e32b51c625e1836fda0772426",
+      "sourceFingerprint": "d4e96c3deac0553db09e7ac03ae7c583ee45f5493d0e5a3c3a46cad5d09abfe1",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3717,7 +3799,7 @@
       "context": "Click the piano roll and select notes first; the current grid determines the step.",
       "whenToUse": "Delay a phrase by a rhythmic step.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "95b8ab02c9a40e0907bfa3dda5829dd4bfd3a08e7cb3c673f0851c29836e3048",
+      "sourceFingerprint": "aab99ab3972f586cbb76f335052570b16062b346df507fc945f2d4f49dfc2fd6",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3781,7 +3863,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Nudge notes a little ahead of the beat.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "88d196f3304cea47648bd915046dd3c1d8f0b1ad8a1c3db0c21d041da419e725",
+      "sourceFingerprint": "48282c3363109414ccb7d54e506740436ff1721a8cb230ef707ec9d29faeda94",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3854,7 +3936,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Nudge notes a little behind the beat.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "9b13bc1fc5f22f5ca436374ada9823ca947c1e312a308edb1af9915d72c7eb7a",
+      "sourceFingerprint": "018d273e2c1df9037516a521b5e58173dd6044bd79ff30ee5c4b672e1eb556d7",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3927,7 +4009,7 @@
       "context": "Click the piano roll and select notes first. A pitch move outside the valid note range leaves pitches unchanged.",
       "whenToUse": "Try a phrase one piano key higher.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "ba971eada51e73f4091a952e33649fe7b7d540e80dafe01ae7cfc598936bc3c0",
+      "sourceFingerprint": "e99f410aa0d3dd882dcb1161c2b65f608d1d29390ac6387cac745aedfeec3ed9",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -3991,7 +4073,7 @@
       "context": "Click the piano roll and select notes first. A pitch move outside the valid note range leaves pitches unchanged.",
       "whenToUse": "Try a phrase one piano key lower.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "f559788ae749536801e1730241a293be2afebaf68c217e548bf0d650139ff3d4",
+      "sourceFingerprint": "128c210655544b4f0abcb2e6abafd0a746c0f024836abeb3903f317bf62d7315",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4055,7 +4137,7 @@
       "context": "Click the piano roll and select notes first; a move outside the valid note range leaves pitches unchanged.",
       "whenToUse": "Move a melody into a higher register.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "2493a3829933c9f23036a2f52b495718e1f2cac163b036398e2e617050068409",
+      "sourceFingerprint": "fc7ff43854e1b57c7c21823c47e2a0a4edef6a4e7bd285eacdbe78cda65805b2",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4128,7 +4210,7 @@
       "context": "Click the piano roll and select notes first; a move outside the valid note range leaves pitches unchanged.",
       "whenToUse": "Try the same melody in a lower register.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "5ae34cb01a8bff183b9c5ccd39a036b5625afe7988f7b5da00d8eed083f827f2",
+      "sourceFingerprint": "279d595b29e73ce9bdf133ac09fc4fefcad4273adbb394775b777208cdcb4f26",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4201,7 +4283,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Make a phrase more detached without moving note starts.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "0d786df1bd04f5c4d47d157c1ab123955314c22ea8b12fcd83b062738fb51c01",
+      "sourceFingerprint": "7c2ba5b9de3aba68949ad4240c56335a1ccc167d67c4e42ad0777390172d7988",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4274,7 +4356,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Let a set of notes sustain longer.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "8c26f9169941b47e9750280a112fb7813e0cc36ba8a4b3227538c5c207803d20",
+      "sourceFingerprint": "ccbf068a18ba3e9f73634b68b6291dbf5b45fcda258b3bc99af69043d0037b2b",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4347,7 +4429,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Leave a small gap after a note.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "bdddcbe83dd63a25e0fa49940ab4d1a46be0bd1ec035d15451f7f751e1b76ef9",
+      "sourceFingerprint": "f91a719d2e0715e95844868a50332128b2c16216d9ffef83c561f1fdcede3ef6",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4429,7 +4511,7 @@
       "context": "Click the piano roll and select notes first.",
       "whenToUse": "Let a note ring a little longer.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "5f8ad619aedd2b690ed03aab90a9399821269a997b2a972c2173932bdf8b31dc",
+      "sourceFingerprint": "da46c09258329fa6211e1b5d84dbc6446eaf0a109ad8c40757f1b6aceecea671",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4511,7 +4593,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Walk along a line note by note to fix velocities or lengths without clicking each one.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "20d032e63edf1e0538344c53fa98e13b9c229edf33901dd00fac4d4593fd1ff8",
+      "sourceFingerprint": "7bc6ee1ae05947eaf0ad22098d3eb85858870f3a64e028d03cdfd661a1fc5108",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4584,7 +4666,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Step back along a line note by note.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "c89f01bdd3e175338b8d48ada09c155ac02941bd656c3e8b36d82ee48fb1518b",
+      "sourceFingerprint": "4f8b3ebdb64cc4e965d9ed6d275ede1d8425d933e31dd03dcb817967d8524f41",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4657,7 +4739,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Go through every note of a part in order, chords included.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "5e1919b8d7acd0d9350bb180067e4a8c1e1e5d7e4b6603197b62d27f67723fdc",
+      "sourceFingerprint": "e3eb370faf62882a92876986991d10bab1f09ec060e81467b6939910ac8f5cf0",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4730,7 +4812,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Go back through the notes of a part one at a time.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "eb99f6c9894ec8b820a0af9c7d3b1c662f75c6c764e7fe0b20bcf83ee7f53247",
+      "sourceFingerprint": "78c0ca7d000111fc1b719ccd437c63412c4025296d0d0f875bd1de380533af24",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4803,7 +4885,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Select a run of notes on a key from the keyboard.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "801175383bcf3a811e270040c46503359f8e8a3561929e077a8ffcea87f8d01b",
+      "sourceFingerprint": "2b151e3854746417996e18561e34b49979e982fd4e16238f3ee8a55b6d667775",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4885,7 +4967,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Select a run of notes on a key from its end backwards, or step back a selection grown too far.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "e449fb5a02d98ffeca9d9c09d97cdfa0c2c189f31288f8770ef3852b85695955",
+      "sourceFingerprint": "538782549b928974fe2fed6f535fc1fe7b2ec98c4ac7a8cf93a8c6c5a96ec5e8",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -4967,7 +5049,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Select a passage note by note from the keyboard.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "6df17a9806049badc2081f0755050c22c8f1f1e8ee828db4a166c0f14ed3505c",
+      "sourceFingerprint": "9af00b9327175d5335b6e9c34fbedf4229ca9f04f8f6a37da57917422627306a",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5049,7 +5131,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Select a passage backwards note by note, or step back a selection grown too far.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "133896e0929e8b1bd812b2efdb714f50e916d65bb2240a9d61c094048373a2a2",
+      "sourceFingerprint": "74f7bcc2c7ada975c4e081ec3617c0b837aec185f369fc1fa72f17dc8f405044",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5131,7 +5213,7 @@
       "context": "Click the piano-roll note grid first.",
       "whenToUse": "Alternate between adding notes and selecting them.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "6f195fbc65675b752c4758369d80aa3ae8219e915f9cb6d502af2e2ddf283291",
+      "sourceFingerprint": "55e61371eacaadb091ca8748e2bdc6593a6dbbcde03d64cca239387fa3358d84",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5195,7 +5277,7 @@
       "context": "Click the piano-roll note grid first. Workflow settings can also make a left-click on empty space draw a note.",
       "whenToUse": "Return to selecting notes after using another tool.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "383219df72c9eba2334c81584655acd8b5190e6230d6069b33cbd967907feada",
+      "sourceFingerprint": "c7cebe425b401e3d8266e4bfe957a097204a5439d67d98860770ecfcc4108b64",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5259,7 +5341,7 @@
       "context": "Click the piano-roll note grid first; note placement follows the grid and workflow settings.",
       "whenToUse": "Enter a melody one note at a time.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "a5e8c1f0dd13e7d45b072ee44a7a637d2de9318fb13ea80a037b01f73d58bca5",
+      "sourceFingerprint": "b434a74f958d1daadac9c09b78c3667b7f07cea6d070e36d5d8839bb32d856fa",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5323,7 +5405,7 @@
       "context": "Click the piano-roll note grid first; note placement follows the grid and workflow settings.",
       "whenToUse": "Write a run of repeated notes with a drag.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "ecbc463cbb395cf9a39caf3b6b47971a7749954ea60fe06c1f634f0f318c5409",
+      "sourceFingerprint": "999bb7a324cf00a4b3e61fa03b9de9778e3c7a13e4698051f009c37e57ff678a",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5387,7 +5469,7 @@
       "context": "Click the piano-roll note grid first.",
       "whenToUse": "Remove notes by pointing at them instead of making a selection first.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "0eb25fd4b597e3eaa2350a49b225c6809a4302781280deac3b6636c92a7c2681",
+      "sourceFingerprint": "ad98a81a2e19b512fdec8010df9d0cfc6d133b017bd702316e2ae561bb3ce23b",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5451,7 +5533,7 @@
       "context": "Click the piano-roll note grid first; slicing follows the grid unless snapping is bypassed.",
       "whenToUse": "Break a sustained note into shorter parts.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "c4a1cc1062d659f35babe6970937eb4d27127cfa5e9c43466af2c14e6a862b5b",
+      "sourceFingerprint": "672a0c681d4fac68404ccc77c88089ba457e4f3da8ca1e07f7b346d826da6403",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5515,7 +5597,7 @@
       "context": "Requires an open project. While the piano roll has the keyboard (after a click in it) this key does nothing there, so it never acts on the clips behind the notes.",
       "whenToUse": "Mark a verse or another useful song position while listening.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "e314a1b65d14772ed5bc076797429332f10e02b9b14725cb7e661654800fc4e1",
+      "sourceFingerprint": "9f303db5745035cc62ca5fe98e5788b2beb380018fc3c695509174914f4c37b9",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5579,7 +5661,7 @@
       "context": "Works in the Arrangement with comped parts selected on a track that has take lanes.",
       "whenToUse": "Audition the take above for the same phrase without opening the take lanes.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "c12b0b7c0f0661f97a8c2c78b89179f06bd3a6d9dd56a0fdbc69f16fb6b10f6e",
+      "sourceFingerprint": "92bb3de900e7488490bf57b02bbf43eb9e9c34bf15802d333d104f23b95b98e8",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5652,7 +5734,7 @@
       "context": "Works in the Arrangement with comped parts selected on a track that has take lanes.",
       "whenToUse": "Audition the take below for the same phrase without opening the take lanes.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "e215b7dd126af6ce6d1013a8e8b2ba19d7a6bb1e175b0434c43860ff0bf09669",
+      "sourceFingerprint": "b84fdea0353be651cfe3c8f2c0c0cee10a68c724abc7c41ae88b407263731c4c",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5725,7 +5807,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Select tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "1c63864aac9457bc684138a4ba7aa488c8cccdd692e3aca1a258373831e85e17",
+      "sourceFingerprint": "f47b72d55996d9ba15067a572ae3672c086e7bb04493d344069d86531fb09eeb",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5789,7 +5871,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Range tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "78c44b0512163d86241f8ecf164015712ff337231142f8a11866b1eb21e8b5a2",
+      "sourceFingerprint": "f2693444e2f2574b32608fc4d49aca5995fdd89ed56fb753f9233a53efb6bf4f",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5853,7 +5935,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Split tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "98a1e839ba62170ba8b869c59534c625359982376b2513d2be5aff5716bf06d8",
+      "sourceFingerprint": "27775fcf4616292cc88b5aa12508fbfa9bd366cc4cb4324e070000a1467293e4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5917,7 +5999,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Erase tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "12d660a33acf95b90936a1139dda3d67061460a4b7bf29d689f3a33f8186dcbd",
+      "sourceFingerprint": "2253f0bc692ea599a8c8e88cc3b5abb06bc4521b086b9be1648f8b9c584bfd20",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -5981,7 +6063,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Draw tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "ae14b1a3caf31ea5fcc821a7c808aaa84f070553ab4b68cc80530b39e7a9e759",
+      "sourceFingerprint": "ddeac1762da5721482642df21e5568d80f9d6a666de2842b125ca3b28f2ede26",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6045,7 +6127,7 @@
       "context": "Works while the Arrangement's toolbar is on (Settings › Arrangement › Toolbar) and the Arrangement was clicked last; with the piano roll clicked last the same key chooses its tool.",
       "whenToUse": "Switch to the Mute tool without moving the pointer to the toolbar.",
       "platformNotes": "The number keys are the same on every platform.",
-      "sourceFingerprint": "1c02b62872fc6c10066366d29331558babc73875dc03c060c02a81c3e2964b51",
+      "sourceFingerprint": "bb03cedd1ad05bb7699363daffc7939b6aaae15ec999e8d015bc405bc8c960d4",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6109,7 +6191,7 @@
       "context": "Works while the Arrangement has the keyboard (it was clicked last); with the piano roll clicked last the same keys change the piano roll's grid.",
       "whenToUse": "Cut or place clips on finer divisions without opening the grid menu.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "c594fbe6be3b4f88d36717aa4b979aa9dd9116e38cde745c4a540d3382b982c0",
+      "sourceFingerprint": "e895ccf76d9a72183431135de4b9c8f15e18dd05735f46363fb62a4616de4c4b",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6182,7 +6264,7 @@
       "context": "Works while the Arrangement has the keyboard (it was clicked last); with the piano roll clicked last the same keys change the piano roll's grid.",
       "whenToUse": "Move clips by bars rather than beats.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "fc6a521deb1b76264499a029054321d8c3e53f5db448624b2eb36aa95bd0bd14",
+      "sourceFingerprint": "564c346064f74f70f011701ba87cc25f96c2ff33cb9163a0ac85853716922a48",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6255,7 +6337,7 @@
       "context": "Works while the Arrangement has the keyboard (it was clicked last); with the piano roll clicked last the same keys change the piano roll's grid.",
       "whenToUse": "Place clips on triplet divisions.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "631103573d547f2f53b7c0e1d9fc89633276aacbc2f1359f616ac7c0aef07068",
+      "sourceFingerprint": "06949a7ce22ca6f3af15fccea17fa86110b7127e5b5293eecc0787f8b51d52fb",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6328,7 +6410,7 @@
       "context": "Works while the Arrangement has the keyboard (it was clicked last); with the piano roll clicked last the same keys change the piano roll's grid.",
       "whenToUse": "Place clips anywhere for a while, as Alt does for one drag.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "fca7afe075f6b32cbdb599cb43c9dc5a3aab3d946bf3a75fbe1146becb46a571",
+      "sourceFingerprint": "d2d90fe847ff1a649acfa7885ae9da6e123f9fa8a3ebfc772a40379b582a916f",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6401,7 +6483,7 @@
       "context": "Click the piano-roll note grid first. This is separate from muting an Arrangement clip or device.",
       "whenToUse": "Try leaving individual notes out of a phrase without deleting them.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "799bf763e40b57e0e586ac269ee74ed2a80d91f91bc9490cf1bb03dd556d8e9a",
+      "sourceFingerprint": "2840fac9331ae9d82f2538d61bbc42f8128e1024000066717c84bde4d0df85f9",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6465,7 +6547,7 @@
       "context": "Click the piano roll first. It changes the piano roll's own grid only; the control bar's Quantize box is not affected. At the finest value the grid stays unchanged.",
       "whenToUse": "Place or move notes in smaller rhythmic steps.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "dbf05f6284bdb71ee95860ad47feae9b42217dc2bf7cdce7e36d43c4247bd6bf",
+      "sourceFingerprint": "fd21d8b400914cfe8c69fcd38521dbad1c1b658bb56236f524b181b5160da11a",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6538,7 +6620,7 @@
       "context": "Click the piano roll first. With the Control bar grid setting it changes the control bar; at the coarsest value the grid stays unchanged.",
       "whenToUse": "Use larger rhythmic steps for a broad edit.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "2c96a8a7c31d6daa0dc44a4bf66d80093734683c2f4bb5155ccfbf21536dc8dd",
+      "sourceFingerprint": "c012daf46bfae881159e4f951a37d27ca649e567f7d0af9d2238e4dbfe81967c",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6611,7 +6693,7 @@
       "context": "Click the piano roll first. It changes the piano roll's own grid only; the control bar's Quantize box is not affected.",
       "whenToUse": "Write a triplet rhythm instead of evenly paired subdivisions.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "271e5596ef51e0cd229948818176f7371096e6bb211a677230293079802f1a37",
+      "sourceFingerprint": "b76e889a1fb8b01a7062e59d68ff44262cd7443ea3b4b6315ee6b06a8f553ddc",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6684,7 +6766,7 @@
       "context": "Click the piano roll first. It changes snapping in the piano roll only; the control bar's Quantize box is not affected.",
       "whenToUse": "Adjust note timing freely without changing the visible grid.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "4d57defb2382f7ee6828f6dc1d3755e5a29c05d2a7e9ae683a14c1ef8dd76c59",
+      "sourceFingerprint": "7ed3a61d24ccd36d27552f9f2310eafd545a4622e045d4b635c71c4836b61418",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6757,7 +6839,7 @@
       "context": "Click the piano-roll note grid first; pitch positions are unchanged.",
       "whenToUse": "Inspect a short phrase without changing the rest of the clip.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "d33b7496c73ad2de2de00c852802033f16ae30f342fe4df6e28f867f0be6171c",
+      "sourceFingerprint": "ff94bc1a3eb5e730143a6d312a02ff2b3da9335b80f95472d20a60f2118386c0",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6821,7 +6903,7 @@
       "context": "Click the piano-roll note grid first.",
       "whenToUse": "Return to the full phrase after zooming into selected notes.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b91db112172d4b0f0affc8b91c68429ef2d9721d08d7496cd3ddcc5692e789d5",
+      "sourceFingerprint": "199e3b4f1ad43b1bbe541f12b302583a48e12376f6ea9bf39df69c15876557b5",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6894,7 +6976,7 @@
       "context": "Click the piano-roll note grid first. It is the same as Legato in the Notes tab of the clip panel's note tools.",
       "whenToUse": "Close the gaps in a line or a chord progression without dragging each note's end.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "a10de8ef3afade7467f9b5b8c4a9235053936a7a8558eb7e1e818a664ff5dab7",
+      "sourceFingerprint": "5d5761514c25fb1580dd62d701333d69c5c8f93c3f93266bc256768f3d80f466",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -6967,7 +7049,7 @@
       "context": "Click the piano-roll note grid first. Elsewhere the same key is the Arrangement's loop.",
       "whenToUse": "Repeat a few beats of a clip while editing their notes.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "06396e39611c757379469da21397e1119edcc02aa4e814397997fe14851cc8ec",
+      "sourceFingerprint": "df617cef5c1069a6dbe56bd7a2bd297307615228df873beccba0eea651fddfd8",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7040,7 +7122,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Turn repeated or chopped notes back into one held note.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "6bb6c21e6694e1dcd13311958b4cfa366f3053d9005338557fea6712bccbbc24",
+      "sourceFingerprint": "2f8bda3946ed3a9df3446ae5e045f331164a80a2f3a3e030c64ce41b8f7e3f17",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7113,7 +7195,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Make a phrase fill exactly a bar or a gap.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "344427c6dd5d1eb74e2afe0e9de4bcaca3c1f7c7faca5097b195f8f7a5ea6029",
+      "sourceFingerprint": "ff3e236116022b7727ec88a2e35ac090763662e91f541c5c0932481cde50173a",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7195,7 +7277,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Keep only the part of a clip you want.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "688930d41e93d60446c054414a2c2a51a784d75e3754bc6ffef61b65062ef561",
+      "sourceFingerprint": "787736d646fd057107a732ab451229cd9a3381e75d706e0858f128789b525182",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7277,7 +7359,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Cut notes at a stretch of time or a clicked point, or turn a selected long note into a run of grid-long ones.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "0bd5efff30248ad70aa645a9e29dd9d6b110bad350ab10daf0a4e8efe554ad63",
+      "sourceFingerprint": "9d5115f4cde81347039398e8ac27c937c5efa12fe98ade92658873e05bca264e",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7350,7 +7432,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Let a looped part vary in loudness from pass to pass.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "919e578a564aaec696fb80df3e59319a73c7f121164c7194ab7d7dc6300b93cc",
+      "sourceFingerprint": "1ea2e66693a292c50e33be07099f5c996f083aee25ca328d691bda514c95c9c6",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7432,7 +7514,7 @@
       "context": "Click the piano-roll note grid first; the key works only while the piano roll has the keyboard.",
       "whenToUse": "Narrow, or turn downwards, the variation of a note's loudness.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "726b4307a5e3ee0e49327cf87af0d923fd9b97e676e356c5b85013ada0f0c0ca",
+      "sourceFingerprint": "a9a330d8b1cec04733bfd85a8f513591f7d51ca1de5a4241c0e2ed1075980fb7",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7514,7 +7596,7 @@
       "context": "Available without an open project. No key is assigned by default; bind one in Settings → Shortcuts.",
       "whenToUse": "Check which build you are using before reporting a problem.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "4aaaab2c2f8d17b5b7234da8ec49eab48e113a967d548003ce94f2626188781a",
+      "sourceFingerprint": "55596316ccd7021927e96e42f52b1e473a7ffd46728f9357546b696adda8f741",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7542,7 +7624,7 @@
       "context": "Requires a selected MIDI clip or an audio clip with a compatible clip-editing plug-in; without an editable clip it does nothing.",
       "whenToUse": "Move from note or clip editing to the track's instrument and effects.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b03897fcd1b4fd820d47b07192bc1b7a577447acf9d743fccea9b5c5c5f828f6",
+      "sourceFingerprint": "ede6c82df5c83820b3c4331e3528ff51d7c36af44335fdd734c2bc652f0a92ae",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7624,7 +7706,7 @@
       "context": "Select an audio clip in Arrangement first and scan/install a compatible ARA plug-in. MIDI clips use the piano roll instead.",
       "whenToUse": "Edit an audio clip using a compatible pitch or timing editor.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "b2ddd391180bf6d193b409a062f44793017ccd0721b65c3f1242191d616a4dbd",
+      "sourceFingerprint": "2892b262cfced849ac902059e21f3bfc3424ac78ceb68bff0a299b81eb430302",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7697,7 +7779,7 @@
       "context": "Select a track first; without a running plug-in there is no editor to toggle. This main implementation targets the first running plug-in, rather than a device-panel pick.",
       "whenToUse": "Bring an instrument or effect's own editor into view.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "4cbee563bfd8905842615d273e22e7077ce9e477e13ce97a8dd2ce75870bc7a4",
+      "sourceFingerprint": "42672b217488afee8ff15a4c9f02db1e59e94466c07dfbe407c650799cdc0c76",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7761,7 +7843,7 @@
       "context": "Requires an open project with a redo step available.",
       "whenToUse": "Restore an edit after trying Undo.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "d3981b154386cd9d0d5707f1cf9fb35d1afaca5b1e9fdeff56a472cdb307b30b",
+      "sourceFingerprint": "7865d4b185794e50d17d115d8a614a2287c4e097fa65d6b1cec633fdd5723753",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7879,7 +7961,7 @@
       "context": "Requires an open project and an edit in its undo history; an empty history has nothing to undo.",
       "whenToUse": "Compare an edit with the state before it.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "baa9471eb1afe1da8f87296e13ad16f563bd8e6e741685e170e75c81e82b4bec",
+      "sourceFingerprint": "f3cfd457c8394f35243a790922142c0c9ba0aa170ed283642a664257ed520e63",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -7952,7 +8034,7 @@
       "context": "Requires at least two open projects; with fewer projects this action does nothing.",
       "whenToUse": "Switch to the next idea without closing the current project.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "8b12fa553dab7979c347435b1ec9276b1a51a970d98d239e9c155eb1a02e7a36",
+      "sourceFingerprint": "1572c5a5f6bdb32c92c929dc6815b37425ae0ea005c21404482197e642572053",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -8025,7 +8107,7 @@
       "context": "Requires at least two open projects; with fewer projects this action does nothing.",
       "whenToUse": "Return to the previous open project.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "97ec6ce71a216a20c210a2e3a6c9b6200a3710d758709a29b86e6d93b9c2a75f",
+      "sourceFingerprint": "c8f2500e8330d9c6899ba6b6cc1d3b605b0223d04a6763e0d6bb4358f8af4845",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
@@ -8107,7 +8189,7 @@
       "context": "Requires an open project. A time selection takes precedence over selected clips. While the piano roll has the keyboard (after a click in it) the key is the clip's own loop instead, so it never changes the Arrangement's loop behind the notes being edited.",
       "whenToUse": "Repeat a selected passage while adjusting it.",
       "platformNotes": "Windows and Linux use Ctrl and Alt. On macOS those modifiers are Cmd and Option; the action and focus requirements are the same.",
-      "sourceFingerprint": "87f4e135a1c4895064e3b71647c1bd75e82cb7869ec5424b17f4efef97b984c5",
+      "sourceFingerprint": "82cf83ec6123d04ab9165dc3ddfd9d98278fd0e2f771e2b466c5d81429f8d7a8",
       "helpStatus": "reviewed",
       "bindings": {
         "Select-first": {
