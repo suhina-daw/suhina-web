@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   BUILD_LINE_REGEX,
   DISCORD_USERNAME_REGEX,
@@ -14,21 +14,7 @@ import {
   type ReportOs,
   type RequestMode,
 } from '../data/report'
-
-interface TurnstileApi {
-  render(
-    container: HTMLElement,
-    options: {
-      sitekey: string
-      action: string
-      callback: (token: string) => void
-      'expired-callback'?: () => void
-      'error-callback'?: () => void
-    },
-  ): string
-  reset(widgetId: string): void
-  remove(widgetId: string): void
-}
+import { turnstileWidget, type TurnstileApi } from '../data/turnstile'
 
 declare global {
   interface Window {
@@ -58,27 +44,23 @@ const errorMessage = ref('')
 const fieldErrors = ref<Record<string, string[]>>({})
 
 const turnstileHost = ref<HTMLElement | null>(null)
-let turnstileWidgetId: string | null = null
+const turnstile = turnstileWidget({
+  sitekey: turnstileSiteKey,
+  api: () => (typeof window === 'undefined' ? undefined : window.turnstile),
+  onToken: (token) => {
+    turnstileToken.value = token
+  },
+})
 
 const isFeature = computed(() => mode.value === 'feature')
 
 function mountTurnstile() {
-  if (!turnstileSiteKey || !turnstileHost.value || !window.turnstile) return
-  if (turnstileWidgetId !== null) return
-  turnstileWidgetId = window.turnstile.render(turnstileHost.value, {
-    sitekey: turnstileSiteKey,
-    action: 'report',
-    callback: (token: string) => {
-      turnstileToken.value = token
-    },
-    'expired-callback': () => {
-      turnstileToken.value = ''
-    },
-    'error-callback': () => {
-      turnstileToken.value = ''
-    },
-  })
+  turnstile.showIn(turnstileHost.value)
 }
+
+// The form, and the widget's element with it, leaves the page while the thank-you note or the
+// question tab shows. Synchronous, so the widget is removed before its element is.
+watch(turnstileHost, mountTurnstile, { flush: 'sync' })
 
 function loadTurnstileScript() {
   if (!turnstileSiteKey || typeof document === 'undefined') return
@@ -237,11 +219,10 @@ async function handleSubmit() {
     errorMessage.value = mapped.message
     fieldErrors.value = mapped.fields
 
-    if (response.status === 403 && turnstileWidgetId !== null && window.turnstile) {
-      turnstileToken.value = ''
-      window.turnstile.reset(turnstileWidgetId)
-    }
+    // Refused, or used up by a report the server then failed to store.
+    if (response.status === 403 || response.status >= 500) turnstile.renew()
   } catch {
+    turnstile.renew()
     errorMessage.value = 'Network error while sending your report. Please try again.'
   } finally {
     submitting.value = false
@@ -259,10 +240,6 @@ function resetForm() {
   screenshots.value = []
   errorMessage.value = ''
   fieldErrors.value = {}
-  turnstileToken.value = ''
-  if (turnstileWidgetId !== null && window.turnstile) {
-    window.turnstile.reset(turnstileWidgetId)
-  }
 }
 
 onMounted(() => {
@@ -278,10 +255,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  if (turnstileWidgetId !== null && window.turnstile) {
-    window.turnstile.remove(turnstileWidgetId)
-    turnstileWidgetId = null
-  }
+  turnstile.showIn(null)
 })
 </script>
 
