@@ -34,8 +34,36 @@ export const devices = [
   { name: 'Pitch', detail: 'A MIDI effect. Transposes by semitones or scale degrees.' },
 ]
 
-export const downloads = [
-  { name: 'Windows', detail: 'x64, ZIP', file: 'suhina-nightly-windows-x86_64.zip' },
-  { name: 'macOS', detail: 'Universal, TAR.GZ', file: 'suhina-nightly-macos-universal.tar.gz' },
-  { name: 'Linux', detail: 'x86_64, TAR.GZ', file: 'suhina-nightly-linux-x86_64.tar.gz' },
-]
+const macArchive = 'suhina-nightly-macos-universal.tar.gz'
+const nightly = `${repository}/releases/download/nightly`
+
+// A rolling nightly can lose its Mac package while the page is open. Link to a dated
+// release instead. GitHub lists recent releases first, including multiple builds per day.
+export function macNightly(releases: unknown) {
+  if (!Array.isArray(releases)) return
+  for (const release of releases) {
+    if (release?.draft !== false || typeof release.tag_name !== 'string' || !Array.isArray(release.assets)) continue
+    const date = /^nightly-(\d{4})(\d{2})(\d{2})(?:-\d+)?$/.exec(release.tag_name)
+    if (!date) continue
+    if (release.assets.some((asset: unknown) =>
+      asset !== null && typeof asset === 'object' && 'name' in asset && asset.name === macArchive &&
+      'state' in asset && asset.state === 'uploaded'
+    )) {
+      return {
+        href: `${repository}/releases/download/${release.tag_name}/${macArchive}`,
+        notes: `${repository}/releases/tag/${release.tag_name}`,
+        date: `${date[1]}-${date[2]}-${date[3]}`,
+      }
+    }
+  }
+}
+
+export function downloads(mac: ReturnType<typeof macNightly>) {
+  return [
+    { name: 'Windows', detail: 'x64, ZIP', href: `${nightly}/suhina-nightly-windows-x86_64.zip` },
+    mac
+      ? { name: 'macOS', detail: `Universal, TAR.GZ · ${mac.date}`, href: mac.href }
+      : { name: 'macOS', detail: 'Universal builds on GitHub', href: `${repository}/releases/tag/nightly`, action: 'View builds' },
+    { name: 'Linux', detail: 'x86_64, TAR.GZ', href: `${nightly}/suhina-nightly-linux-x86_64.tar.gz` },
+  ]
+}
