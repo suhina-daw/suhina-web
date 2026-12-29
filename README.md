@@ -33,6 +33,12 @@ The build renders each page's HTML in Node (`src/entry-server.ts`, `scripts/prer
 
 Old `/#settings`, `/#shortcuts`, `/#guide` and `/#first-sound` links redirect to these pages.
 
+## Nightly downloads
+
+Windows and Linux are required for every nightly. macOS can be missing when the build fails or GitHub has no Mac runner available. The prerendered Mac link opens the nightly notes, which point to the last available Mac build when needed.
+
+As the download section approaches the viewport, the browser checks the five most recent GitHub releases once. If a dated nightly contains the uploaded Mac archive, the page links directly to the newest such archive and shows its date and a separate link to its checksums. The dated URL keeps working when the rolling nightly changes. If no match is found or the request fails, the notes link stays in place.
+
 ## Structure
 
 - `src/components/`: the header, sidebar, product page, guide and the two references.

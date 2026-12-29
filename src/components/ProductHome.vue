@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
 import AppShot from './AppShot.vue'
 import FeatureReel from './FeatureReel.vue'
 import HomeChapter from './HomeChapter.vue'
@@ -6,8 +7,27 @@ import SampleMapStudy from './SampleMapStudy.vue'
 import ScreenWall from './ScreenWall.vue'
 import ThemeGallery from './ThemeGallery.vue'
 import ViewSwitch from './ViewSwitch.vue'
-import { devices, downloads, features, repository } from '../data/home'
+import { devices, downloads, features, macNightly, repository } from '../data/home'
 const base = import.meta.env.BASE_URL
+const platforms = ref<HTMLUListElement>()
+const mac = ref<ReturnType<typeof macNightly>>()
+let observer: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!platforms.value) return
+  observer = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return
+    observer?.disconnect()
+    try {
+      const response = await fetch('https://api.github.com/repos/suhina-daw/suhina-daw/releases?per_page=5')
+      if (response.ok) mac.value = macNightly(await response.json())
+    } catch {
+      // The prerendered link to the release notes also works when GitHub's API is unavailable.
+    }
+  }, { rootMargin: '800px' })
+  observer.observe(platforms.value)
+})
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
@@ -80,8 +100,22 @@ const base = import.meta.env.BASE_URL
     <HomeChapter id="download" title="Early days. Real things to try.">
       <p>Open projects. Launch clips. Edit audio and MIDI. Explore the sample map. Work with plug-ins and connect an agent.</p><p class="note">Expect unfinished workflows, changing behavior and bugs. Start with copies of your projects. These are nightly development builds, not a stable release.</p>
       <template #after>
-      <ul class="rows platforms"><li v-for="download in downloads" :key="download.name"><a :href="`${repository}/releases/download/nightly/${download.file}`"><b>{{ download.name }}</b><span>{{ download.detail }}</span><em class="platform-cta">Download ↓</em></a></li></ul>
-      <div class="download-notes note"><p>Unpack the archive and keep the app, command-line tool and plug-in host together. The builds are unsigned; Windows and macOS may warn before opening. Linux needs ALSA.</p><p><a class="link" :href="`${repository}/releases/tag/nightly`" target="_blank" rel="noreferrer">Build notes &amp; checksums</a><br><a class="link" :href="`${repository}/actions/workflows/test-build.yml`" target="_blank" rel="noreferrer">Looking for a PR test build?</a></p></div>
+        <ul ref="platforms" class="rows platforms">
+          <li v-for="download in downloads(mac)" :key="download.name">
+            <a :href="download.href">
+              <b>{{ download.name }}</b><span>{{ download.detail }}</span>
+              <em class="platform-cta">{{ download.action ?? 'Download' }}</em>
+            </a>
+          </li>
+        </ul>
+        <div class="download-notes note">
+          <p>Unpack the archive and keep the app, command-line tool and plug-in host together. The builds are unsigned; Windows and macOS may warn before opening. Linux needs ALSA.</p>
+          <p>
+            <a class="link" :href="`${repository}/releases/tag/nightly`" target="_blank" rel="noreferrer">Build notes &amp; checksums</a><br>
+            <template v-if="mac"><a class="link" :href="mac.notes" target="_blank" rel="noreferrer">macOS build notes &amp; checksums</a><br></template>
+            <a class="link" :href="`${repository}/actions/workflows/test-build.yml`" target="_blank" rel="noreferrer">Looking for a PR test build?</a>
+          </p>
+        </div>
       </template>
     </HomeChapter>
 
@@ -138,6 +172,7 @@ const base = import.meta.env.BASE_URL
 
 @media (max-width: 1000px) {
   .product-home { --cols: minmax(0, 1fr) minmax(0, 1fr) 0; }
+  .platforms a { grid-template-columns: 1fr 1fr auto; }
   .download-notes { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 720px) {
