@@ -103,7 +103,11 @@ onUnmounted(() => observer?.disconnect())
         <ul ref="platforms" class="rows platforms">
           <li v-for="download in downloads(mac)" :key="download.name">
             <a :href="download.href">
-              <b>{{ download.name }}</b><span>{{ download.detail }}</span>
+              <b>{{ download.name }}</b>
+              <span>
+                {{ download.detail }}
+                <small v-if="download.name === 'macOS'" class="note">The macOS build may be older than the latest nightly.</small>
+              </span>
               <em class="platform-cta">{{ download.action ?? 'Download' }}</em>
             </a>
           </li>
@@ -157,6 +161,7 @@ onUnmounted(() => observer?.disconnect())
 .platforms li:last-child a { border-bottom: 1px solid var(--line); }
 .platforms b { font-size: clamp(32px, 4.6vw, 72px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .platforms span { color: var(--muted); }
+.platforms small { display: block; margin-top: 4px; }
 .platform-cta { font-style: normal; font-size: 14px; font-weight: 600; justify-self: start; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); transition: background .15s, color .15s, border-color .15s; }
 .platforms a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .platforms a:hover .platform-cta { background: var(--ink); color: var(--paper); border-color: var(--ink); }
