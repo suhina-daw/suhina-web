@@ -30,6 +30,8 @@ The build renders each page's HTML in Node (`src/entry-server.ts`, `scripts/prer
 - `/guide/`: getting started and audio setup.
 - `/settings/`: every documented setting, searchable and filtered by Settings page. `?category=<page id>` and `?q=<words>` open it filtered; links to pages Suhina has since renamed (such as `General`) land on the page that replaced them.
 - `/shortcuts/`: every default-bound and window action, per operating system and keymap preset.
+- `/report/`: the form for bug reports and feature requests.
+- `/presets/`: the form for sending presets to Suhina's collection. It is in `unlistedPages` in `src/data/pages.ts`: nothing links to it, the sitemap leaves it out and search engines are asked not to list it, until the server that receives it takes presets. Then take it out of that list and link it from the header or footer.
 
 Old `/#settings`, `/#shortcuts`, `/#guide` and `/#first-sound` links redirect to these pages.
 
@@ -44,18 +46,24 @@ As the download section approaches the viewport, the browser checks the five mos
 - `src/components/`: the header, sidebar, product page, guide and the two references.
 - `src/data/pages.ts`: the list of pages and their URLs.
 - `src/data/settings.ts`, `src/data/shortcuts.ts`: validation of the reference data, the names and order of Settings pages and shortcut categories, and search.
+- `src/data/preset-check.ts`: checks a preset file against Suhina's rules. The server that receives the form runs an exact copy of this file, and of its cases in `src/data/preset-cases.ts`, so change it here first and then copy it there.
+- `src/data/zip.ts`: takes presets out of a zip in the sender's browser, with limits it enforces itself. The server is never sent a zip.
+- `src/data/presets.ts`: what the preset form does with the chosen files.
+- `src/styles/form.css`: the look both forms share.
 - `src/data/site.ts`: the published address, head tags, sitemap and robots.txt.
 - `src/styles/main.css`: shared CSS and responsive design tokens.
-- `public/settings.json`, `public/shortcuts.json`: the reference data, generated from Suhina's main branch (below); never edit them by hand.
+- `public/settings.json`, `public/shortcuts.json`, `public/preset-rules.json`: the reference data and the preset form's rules, generated from Suhina's main branch (below); never edit them by hand.
 - `scripts/import-main-settings.ts`: the importer the sync workflow runs.
 
 ## Where the reference content comes from
 
 The settings and shortcut explanations are written and reviewed in the Suhina repository, next to the code they describe: `docs/guide-data/settings.json` and `docs/guide-data/shortcuts.json` on `suhina-daw/suhina-daw` `main`, with coverage tests there. This repository does not review that prose again or keep a second copy of it.
 
-The **Follow DAW main settings** workflow (`.github/workflows/sync-settings.yml`) reads those two files from DAW `main` about every 30 minutes, validates them, runs the tests and build, commits changed data with its source commit in `public/settings-source.json` and `public/shortcuts-source.json`, and publishes. Invalid data fails the run and leaves the published site as it was, so **a failing run means the site has stopped following Suhina**. The workflow then opens an issue titled *The website stopped following Suhina main* and closes it again once a run succeeds; read the failing run's log. If publishing fails after a data commit, run the workflow on `main` with `retry_publish` selected.
+The **Follow DAW main settings** workflow (`.github/workflows/sync-settings.yml`) reads those two files and the preset rules (below) from DAW `main` about every 30 minutes, validates them, runs the tests and build, commits changed data with its source commit in the `public/*-source.json` file beside it, and publishes. Invalid data fails the run and leaves the published site as it was, so **a failing run means the site has stopped following Suhina**. The workflow then opens an issue titled *The website stopped following Suhina main* and closes it again once a run succeeds; read the failing run's log. If publishing fails after a data commit, run the workflow on `main` with `retry_publish` selected.
 
 Suhina names each setting's Settings page by an id (`Projects`, `ClipEditor`, …) and each shortcut's category by name. The website knows their display names and order (`pages` in `src/data/settings.ts`, `shortcutCategories` in `src/data/shortcuts.ts`, matching `Page::ALL` in Suhina's `crates/ui/src/settings/settings_view.rs`). When Suhina adds or renames one, the data still loads: an unknown page is named from its id and listed last. Add it to the list to give it its own name and place, and add a renamed page to `formerPages` so old links keep working.
+
+The preset form's rules come the same way from `docs/guide-data/preset-rules.json`: the devices, their values and ranges, the files that ship with them, the names already taken and the limits on texts and sizes. Never write that list by hand. Until Suhina exports the file, the form says that it is not open yet. Rules that ask for more than the form's server takes (`HARD_LIMITS` in `src/data/preset-check.ts`) fail the run like any other invalid data.
 
 `workInProgress: true` on a setting shows a yellow Work in progress pill; it marks an unfinished feature, not unfinished documentation, and search finds it by those words.
 

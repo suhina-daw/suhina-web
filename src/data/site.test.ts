@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { unlistedPages } from './pages.ts'
 import { headTags, prerenderPage, robotsTxt, shareImage, sitemapXml } from './site.ts'
 
 const built = `<!doctype html>
@@ -48,11 +49,22 @@ test('a page whose shape changed fails instead of publishing without content', (
   assert.throws(() => prerenderPage(built.replace(/<meta name="description"[^>]*>/, ''), '', 'guide'), /meta description/)
 })
 
-test('the sitemap lists every published page and robots.txt points to it', () => {
+test('the sitemap lists every announced page and robots.txt points to it', () => {
   const sitemap = sitemapXml()
   for (const url of ['https://suhina.org/', 'https://suhina.org/guide/', 'https://suhina.org/settings/', 'https://suhina.org/shortcuts/', 'https://suhina.org/report/']) {
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), url)
   }
   assert.equal(sitemap.match(/<url>/g)?.length, 5)
   assert.match(robotsTxt(), /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/suhina\.org\/sitemap\.xml\n$/)
+})
+
+test('an unlisted page is kept from search engines and nothing on the site links to it', () => {
+  assert.deepEqual(unlistedPages, ['presets'])
+  assert.match(headTags('presets', 't', 'd'), /<meta name="robots" content="noindex">/)
+  assert.doesNotMatch(headTags('report', 't', 'd'), /noindex/)
+  assert.ok(!sitemapXml().includes('/presets/'))
+  for (const file of ['SiteHeader', 'SiteFooter', 'ProductHome', 'GuideSection', 'GuideSidebar', 'BugReportForm']) {
+    const source = readFileSync(new URL(`../components/${file}.vue`, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /}presets\/|href="\/presets/, file)
+  }
 })

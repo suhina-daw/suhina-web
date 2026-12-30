@@ -1,0 +1,264 @@
+/* The look of the forms on this site. Each form's component takes it in as its scoped style. */
+.report-page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 72px;
+}
+
+.report-header {
+  margin-bottom: 24px;
+}
+
+.report-header h1 {
+  margin: 0 0 12px;
+}
+
+.lead {
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.privacy-notice,
+.roadmap-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface, rgba(0, 0, 0, 0.03));
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 680px) {
+  .type-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.type-card {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.type-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.type-card.active {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.question-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+}
+
+.question-card h2,
+.question-card p {
+  margin: 0;
+}
+
+.question-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.question-links a {
+  text-decoration: none;
+}
+
+.report-form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible,
+.type-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.row-two {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .row-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-fieldset {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-fieldset legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.contact-help {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.form-error {
+  padding: 12px 14px;
+  border: 1px solid #b91c1c;
+  border-radius: 6px;
+  color: #b91c1c;
+  color: light-dark(#b91c1c, #f87171);
+  background: rgba(185, 28, 28, 0.06);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 13px;
+  color: #b91c1c;
+  color: light-dark(#b91c1c, #f87171);
+}
+
+.success-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+}
+
+.report-id-row code {
+  font-family: 'Geist Mono', monospace;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.btn-submit,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}

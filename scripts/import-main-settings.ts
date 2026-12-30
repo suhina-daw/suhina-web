@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { parsePresetRules } from '../src/data/preset-check.ts'
 import { parseSettings } from '../src/data/settings.ts'
 import { parseShortcuts } from '../src/data/shortcuts.ts'
 
@@ -57,12 +58,26 @@ export function importMainSettings(source: string, destination: string) {
   } else if (existsSync(resolve(destination, 'shortcuts.json'))) {
     throw new Error('The main shortcut export disappeared; refusing to publish stale data.')
   }
+  // The preset form's rules. Suhina may not export them yet, but once it has, they must stay.
+  const presetPath = 'docs/guide-data/preset-rules.json'
+  let presetRules: string | undefined
+  if (git('ls-tree', '--name-only', commit, '--', presetPath)) {
+    const presetBlob = execFileSync('git', ['-C', source, 'show', `${commit}:${presetPath}`], {
+      encoding: 'utf8', maxBuffer: 5 * 1024 * 1024,
+    })
+    presetRules = JSON.stringify(parsePresetRules(JSON.parse(presetBlob))) + '\n'
+  } else if (existsSync(resolve(destination, 'preset-rules.json'))) {
+    throw new Error('The main preset rules disappeared; refusing to publish stale data.')
+  }
   const output = JSON.stringify(entries, null, 2) + '\n'
   const target = resolve(destination, 'settings.json')
   const shortcutTarget = resolve(destination, 'shortcuts.json')
   const shortcutsSame = shortcuts === undefined || (existsSync(shortcutTarget) && readFileSync(shortcutTarget, 'utf8') === shortcuts
     && existsSync(resolve(destination, 'shortcuts-source.json')))
-  if (readFileSync(target, 'utf8') === output && existsSync(resolve(destination, 'settings-source.json')) && shortcutsSame) return false
+  const presetTarget = resolve(destination, 'preset-rules.json')
+  const presetsSame = presetRules === undefined || (existsSync(presetTarget) && readFileSync(presetTarget, 'utf8') === presetRules
+    && existsSync(resolve(destination, 'preset-rules-source.json')))
+  if (readFileSync(target, 'utf8') === output && existsSync(resolve(destination, 'settings-source.json')) && shortcutsSame && presetsSame) return false
   writeFileSync(target, output)
   writeFileSync(resolve(destination, 'settings-source.json'), JSON.stringify({
     repository: 'suhina-daw/suhina-daw', branch: 'main', commit, schemaVersion: 1,
@@ -70,6 +85,12 @@ export function importMainSettings(source: string, destination: string) {
   if (shortcuts !== undefined) {
     writeFileSync(shortcutTarget, shortcuts)
     writeFileSync(resolve(destination, 'shortcuts-source.json'), JSON.stringify({
+      repository: 'suhina-daw/suhina-daw', branch: 'main', commit, schemaVersion: 1,
+    }, null, 2) + '\n')
+  }
+  if (presetRules !== undefined) {
+    writeFileSync(presetTarget, presetRules)
+    writeFileSync(resolve(destination, 'preset-rules-source.json'), JSON.stringify({
       repository: 'suhina-daw/suhina-daw', branch: 'main', commit, schemaVersion: 1,
     }, null, 2) + '\n')
   }

@@ -8,6 +8,7 @@ import FirstSound from './components/FirstSound.vue'
 import SettingsReference from './components/SettingsReference.vue'
 import ShortcutsReference from './components/ShortcutsReference.vue'
 import BugReportForm from './components/BugReportForm.vue'
+import PresetForm from './components/PresetForm.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { categoryFromQuery, parseSettings } from './data/settings'
 import type { Category, Setting } from './data/settings'
@@ -98,6 +99,7 @@ onUnmounted(() => {
     <SiteHeader :page="page" />
     <template v-if="page === 'home'"><main id="main" class="product-page"><ProductHome /></main><SiteFooter /></template>
     <template v-else-if="page === 'report'"><main id="main" class="product-page"><BugReportForm /></main><SiteFooter /></template>
+    <template v-else-if="page === 'presets'"><main id="main" class="product-page"><PresetForm /></main><SiteFooter /></template>
     <div v-else class="shell">
       <GuideSidebar :category="category" :page="page" @category="selectCategory" @search="focusSearch" />
       <main id="main" class="reference-page">

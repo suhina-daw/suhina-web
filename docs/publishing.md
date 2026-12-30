@@ -52,6 +52,10 @@ Every build writes `sitemap.xml` and `robots.txt` (pointing to the sitemap) into
 
 References: [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [custom domain and DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
+## Preset rules
+
+The importer also consumes `docs/guide-data/preset-rules.json` when committed on official DAW main, and publishes it as `preset-rules.json` with its provenance record. It reads only the fields the form uses and refuses rules that ask for larger files or more of them than the form's server takes. Initial absence is tolerated: the form then says it is not open yet. Removing previously imported rules fails closed. The form's server reads the published `preset-rules.json` too, so a new device needs no change on either side.
+
 ## Shortcut rollout
 
 The importer also consumes `docs/guide-data/shortcuts.json` when committed on official DAW main. It validates the supported schema, coverage scope, reviewed help, required context, OS/preset key arrays and unique IDs before updating either catalog. A shortcut-only change triggers the same build/upload/deploy and retry path as a settings change. Both provenance records name the actual consumed main commit; unrelated native commits with unchanged exports remain no-ops.

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   BUILD_LINE_REGEX,
+  contactError,
+  formApiUrl,
   inferOsFromBuild,
   mapSubmitError,
   parsePrefillBuild,
@@ -51,4 +53,17 @@ test('mapSubmitError returns clear messages for 400, 403, 413, and 429', () => {
   assert.match(mapSubmitError(403, null).message, /verification/i)
   assert.match(mapSubmitError(413, null).message, /too large/i)
   assert.match(mapSubmitError(429, null).message, /try again later/i)
+})
+
+test('a contact is checked only when one is given', () => {
+  assert.equal(contactError('none', 'anything'), null)
+  assert.equal(contactError('email', ' me@example.com '), null)
+  assert.match(contactError('email', 'me at example') ?? '', /email address/)
+  assert.equal(contactError('discord', 'some.name_1'), null)
+  assert.match(contactError('discord', 'Some..Name') ?? '', /Discord username/)
+})
+
+test('both forms send to the same server', () => {
+  assert.equal(formApiUrl('presets', 'https://forms.example/'), 'https://forms.example/api/presets')
+  assert.equal(formApiUrl('report'), reportApiUrl())
 })

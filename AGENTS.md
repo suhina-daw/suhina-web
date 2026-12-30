@@ -12,7 +12,9 @@ Run `npm test`, `npm run build` and the Python tests (`python -m unittest discov
 
 ## Settings and shortcut content
 
-The explanations of settings and shortcuts are not written in this repository. They live in the Suhina repository (`docs/guide-data/` on `suhina-daw/suhina-daw`), are reviewed there with the code they describe, and reach `public/settings.json` and `public/shortcuts.json` only through the **Follow DAW main settings** workflow. Never edit those JSON files by hand, and never commit data from a local or unmerged Suhina branch. To change what a setting's or shortcut's help says, change it in the Suhina repository.
+The explanations of settings and shortcuts are not written in this repository. They live in the Suhina repository (`docs/guide-data/` on `suhina-daw/suhina-daw`), are reviewed there with the code they describe, and reach `public/settings.json` and `public/shortcuts.json` only through the **Follow DAW main settings** workflow. `public/preset-rules.json`, the devices and limits the preset form checks files against, comes the same way. Never edit those JSON files by hand, and never commit data from a local or unmerged Suhina branch. To change what a setting's or shortcut's help says, change it in the Suhina repository.
+
+`src/data/preset-check.ts` and `src/data/preset-cases.ts` also run on the server that receives the preset form, as exact copies. Keep them free of imports and of browser APIs, and say in the pull request when they change, so that the copies are updated.
 
 `scripts/sync-settings.py` and `settings-help.json` are the retired original exporter and help text; do not use them.
 

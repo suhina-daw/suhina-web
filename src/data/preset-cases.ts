@@ -1,6 +1,5 @@
 // Good and bad preset files, and what the checker must say of each. The site's tests and the
 // server's tests both run every case here, so the form and the server give the same answer.
-import type { FaultCode } from './preset-check.ts'
 
 /** Rules of the shape Suhina exports, for tests only: two made-up devices, not Suhina's own list. */
 export const FIXTURE_RULES = {
@@ -29,8 +28,8 @@ export const FIXTURE_RULES = {
 export interface PresetCase {
   name: string
   file: Uint8Array
-  /** The faults the checker must find, in order. None means the file is accepted. */
-  faults: FaultCode[]
+  /** The codes of the faults the checker must find, in order. None means the file is accepted. */
+  faults: readonly string[]
 }
 
 const GOOD = {

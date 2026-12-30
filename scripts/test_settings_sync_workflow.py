@@ -64,6 +64,17 @@ class PublicationRetryTests(unittest.TestCase):
         self.assert_pipeline(changed=False, retry=True, manual=False,
                              build=False, commit=False, publish=False)
 
+    def test_every_imported_file_is_noticed_and_committed(self):
+        importer = (WORKFLOW.parents[2] / 'scripts/import-main-settings.ts').read_text(encoding='utf-8')
+        files = set(re.findall(r"'([a-z-]+\.json)'", importer))
+        self.assertIn('preset-rules.json', files)
+        noticed = next(step for step in self.steps if 'id: changes' in step)
+        committed = next(step for step in self.steps if 'name: Record the validated source update' in step)
+        for file in files:
+            with self.subTest(file=file):
+                self.assertIn(f'public/{file}', noticed)
+                self.assertRegex(committed, rf'git add .*public/{re.escape(file)}')
+
 
 if __name__ == '__main__':
     unittest.main()
