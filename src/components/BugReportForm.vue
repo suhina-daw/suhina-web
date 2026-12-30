@@ -2,9 +2,8 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   BUILD_LINE_REGEX,
-  DISCORD_USERNAME_REGEX,
   MAX_SCREENSHOT_COUNT,
-  SIMPLE_EMAIL_REGEX,
+  contactError,
   inferOsFromBuild,
   mapSubmitError,
   parsePrefillBuild,
@@ -14,13 +13,8 @@ import {
   type ReportOs,
   type RequestMode,
 } from '../data/report'
-import { turnstileWidget, type TurnstileApi } from '../data/turnstile'
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi
-  }
-}
+import { loadTurnstileScript, turnstileWidget } from '../data/turnstile'
+import ContactFields from './ContactFields.vue'
 
 const base = import.meta.env.BASE_URL
 const apiUrl = reportApiUrl(import.meta.env.VITE_REPORT_API_BASE as string | undefined)
@@ -46,6 +40,7 @@ const fieldErrors = ref<Record<string, string[]>>({})
 const turnstileHost = ref<HTMLElement | null>(null)
 const turnstile = turnstileWidget({
   sitekey: turnstileSiteKey,
+  action: 'report',
   api: () => (typeof window === 'undefined' ? undefined : window.turnstile),
   onToken: (token) => {
     turnstileToken.value = token
@@ -61,26 +56,6 @@ function mountTurnstile() {
 // The form, and the widget's element with it, leaves the page while the thank-you note or the
 // question tab shows. Synchronous, so the widget is removed before its element is.
 watch(turnstileHost, mountTurnstile, { flush: 'sync' })
-
-function loadTurnstileScript() {
-  if (!turnstileSiteKey || typeof document === 'undefined') return
-  if (window.turnstile) {
-    mountTurnstile()
-    return
-  }
-  const existing = document.querySelector<HTMLScriptElement>('script[data-suhina-turnstile]')
-  if (existing) {
-    existing.addEventListener('load', mountTurnstile, { once: true })
-    return
-  }
-  const script = document.createElement('script')
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-  script.async = true
-  script.defer = true
-  script.dataset.suhinaTurnstile = '1'
-  script.addEventListener('load', mountTurnstile, { once: true })
-  document.head.appendChild(script)
-}
 
 function handleFileChange(event: Event) {
   const input = event.target as HTMLInputElement | null
@@ -124,19 +99,8 @@ function validateLocally(): Record<string, string[]> {
       errors.buildLine = ['Build line must match the Suhina version line format, or be left empty.']
     }
   }
-  if (contactChoice.value === 'email') {
-    const email = contactValue.value.trim()
-    if (!email || email.length > 254 || !SIMPLE_EMAIL_REGEX.test(email)) {
-      errors['contact.value'] = ['Please enter a valid email address.']
-    }
-  } else if (contactChoice.value === 'discord') {
-    const discord = contactValue.value.trim()
-    if (!DISCORD_USERNAME_REGEX.test(discord)) {
-      errors['contact.value'] = [
-        'Discord username must be 2–32 lowercase letters, digits, _ or . (no consecutive dots).',
-      ]
-    }
-  }
+  const contactFault = contactError(contactChoice.value, contactValue.value)
+  if (contactFault) errors['contact.value'] = [contactFault]
   const shotErr = validateScreenshotSelection(screenshots.value)
   if (shotErr) {
     errors.screenshots = [shotErr]
@@ -251,7 +215,7 @@ onMounted(() => {
       if (inferred) os.value = inferred
     }
   }
-  loadTurnstileScript()
+  if (turnstileSiteKey) loadTurnstileScript(mountTurnstile)
 })
 
 onUnmounted(() => {
@@ -547,63 +511,15 @@ onUnmounted(() => {
         </p>
       </fieldset>
 
-      <fieldset class="contact-fieldset">
-        <legend>Optional follow-up contact</legend>
-        <p class="contact-help">
-          Can we contact you if we have questions? Only moderators see this. It
-          is never published and is deleted once the report is handled.
-        </p>
-
-        <div class="contact-options">
-          <label class="radio-option">
-            <input
-              v-model="contactChoice"
-              type="radio"
-              value="none"
-            >
-            No contact needed
-          </label>
-          <label class="radio-option">
-            <input
-              v-model="contactChoice"
-              type="radio"
-              value="email"
-            >
-            Email
-          </label>
-          <label class="radio-option">
-            <input
-              v-model="contactChoice"
-              type="radio"
-              value="discord"
-            >
-            Discord username
-          </label>
-        </div>
-
-        <div
-          v-if="contactChoice !== 'none'"
-          class="field"
-        >
-          <label for="report-contact">
-            {{ contactChoice === 'email' ? 'Email address' : 'Discord username' }}
-          </label>
-          <input
-            id="report-contact"
-            v-model="contactValue"
-            :type="contactChoice === 'email' ? 'email' : 'text'"
-            :maxlength="contactChoice === 'email' ? 254 : 32"
-            :placeholder="contactChoice === 'email' ? 'you@example.com' : 'username'"
-          >
-          <p
-            v-for="msg in fieldErrors['contact.value'] ?? []"
-            :key="msg"
-            class="field-error"
-          >
-            {{ msg }}
-          </p>
-        </div>
-      </fieldset>
+      <ContactFields
+        v-model:choice="contactChoice"
+        v-model:value="contactValue"
+        id-prefix="report"
+        :errors="fieldErrors['contact.value'] ?? []"
+      >
+        Can we contact you if we have questions? Only moderators see this. It
+        is never published and is deleted once the report is handled.
+      </ContactFields>
 
       <div class="turnstile-box">
         <div
@@ -638,266 +554,4 @@ onUnmounted(() => {
   </section>
 </template>
 
-<style scoped>
-.report-page {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 40px var(--gutter) 72px;
-}
-
-.report-header {
-  margin-bottom: 24px;
-}
-
-.report-header h1 {
-  margin: 0 0 12px;
-}
-
-.lead {
-  margin: 0 0 12px;
-  color: var(--ink);
-}
-
-.privacy-notice,
-.roadmap-note {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--surface, rgba(0, 0, 0, 0.03));
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.type-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-@media (max-width: 680px) {
-  .type-cards {
-    grid-template-columns: 1fr;
-  }
-}
-
-.type-card {
-  display: grid;
-  gap: 4px;
-  text-align: left;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  font: inherit;
-}
-
-.type-card span {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.type-card.active {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.question-card {
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  display: grid;
-  gap: 14px;
-}
-
-.question-card h2,
-.question-card p {
-  margin: 0;
-}
-
-.question-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.question-links a {
-  text-decoration: none;
-}
-
-.report-form {
-  display: grid;
-  gap: 20px;
-}
-
-.field {
-  display: grid;
-  gap: 6px;
-}
-
-.field label {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.field input,
-.field textarea,
-.field select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-}
-
-.field input:focus-visible,
-.field textarea:focus-visible,
-.field select:focus-visible,
-.type-card:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.row-two {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: 16px;
-}
-
-@media (max-width: 640px) {
-  .row-two {
-    grid-template-columns: 1fr;
-  }
-}
-
-.contact-fieldset {
-  margin: 0;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  display: grid;
-  gap: 12px;
-}
-
-.contact-fieldset legend {
-  font-weight: 600;
-  padding: 0 6px;
-}
-
-.contact-help {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.contact-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.radio-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-}
-
-.file-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.file-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 13px;
-}
-
-.btn-link {
-  background: none;
-  border: none;
-  color: var(--ink);
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-}
-
-.form-error {
-  padding: 12px 14px;
-  border: 1px solid #b91c1c;
-  border-radius: 6px;
-  color: #b91c1c;
-  background: rgba(185, 28, 28, 0.06);
-}
-
-.field-error {
-  margin: 0;
-  font-size: 13px;
-  color: #b91c1c;
-}
-
-.success-card {
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  display: grid;
-  gap: 12px;
-}
-
-.report-id-row code {
-  font-family: 'Geist Mono', monospace;
-  padding: 2px 6px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-
-.btn-submit,
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-submit {
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.btn-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
-}
-</style>
+<style scoped src="../styles/form.css"></style>

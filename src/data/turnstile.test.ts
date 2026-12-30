@@ -28,6 +28,7 @@ function form(loaded = true) {
   const state = { token: '', loaded }
   const widget = turnstileWidget<string>({
     sitekey: 'key',
+    action: 'report',
     api: () => (state.loaded ? fake.api : undefined),
     onToken: (token) => {
       state.token = token

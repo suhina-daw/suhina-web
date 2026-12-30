@@ -50,10 +50,27 @@ export function inferOsFromBuild(buildLine: string): ReportOs | null {
   return 'other'
 }
 
-export function reportApiUrl(base?: string): string {
+/** The address of one of the form server's routes. */
+export function formApiUrl(route: 'report' | 'presets', base?: string): string {
   const trimmed = (base ?? '').trim().replace(/\/+$/, '')
   const cleaned = trimmed.length > 0 ? trimmed : 'https://report.suhina.org'
-  return `${cleaned}/api/report`
+  return `${cleaned}/api/${route}`
+}
+
+export function reportApiUrl(base?: string): string {
+  return formApiUrl('report', base)
+}
+
+/** What is wrong with the contact a sender gave, or `null`. */
+export function contactError(choice: ContactChoice, value: string): string | null {
+  const contact = value.trim()
+  if (choice === 'email' && (!contact || contact.length > 254 || !SIMPLE_EMAIL_REGEX.test(contact))) {
+    return 'Please enter a valid email address.'
+  }
+  if (choice === 'discord' && !DISCORD_USERNAME_REGEX.test(contact)) {
+    return 'Discord username must be 2–32 lowercase letters, digits, _ or . (no consecutive dots).'
+  }
+  return null
 }
 
 export function mapSubmitError(

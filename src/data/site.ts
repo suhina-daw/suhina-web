@@ -1,6 +1,6 @@
 // What search engines and link previews read: the prerendered page head, the sitemap and robots.txt.
 // scripts/prerender.ts applies these to the build in `dist`.
-import { pageUrl, sitePages } from './pages.ts'
+import { pageUrl, sitePages, unlistedPages } from './pages.ts'
 import type { SitePage } from './pages.ts'
 
 export const siteOrigin = 'https://suhina.org'
@@ -34,6 +34,7 @@ export function headTags(page: SitePage, title: string, description: string, ori
   const url = absolutePageUrl(page, origin)
   const image = `${origin}/${shareImage.path}`
   return [
+    ...(unlistedPages.includes(page) ? ['<meta name="robots" content="noindex">'] : []),
     `<link rel="canonical" href="${attribute(url)}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Suhina">',
@@ -88,7 +89,7 @@ export function prerenderPage(html: string, appMarkup: string, page: SitePage, o
 }
 
 export function sitemapXml(origin = siteOrigin): string {
-  const urls = sitePages.map(page => `  <url><loc>${attribute(absolutePageUrl(page, origin))}</loc></url>`)
+  const urls = sitePages.filter(page => !unlistedPages.includes(page)).map(page => `  <url><loc>${attribute(absolutePageUrl(page, origin))}</loc></url>`)
   return ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\n')
 }
