@@ -41,7 +41,7 @@ export const TEXT_FIELDS: readonly PresetTextField[] = ['name', 'author', 'artis
 
 export type FaultCode =
   | 'empty' | 'too-large' | 'zip' | 'not-json' | 'duplicate-key' | 'too-deep' | 'not-a-preset' | 'drum-kit'
-  | 'version' | 'device' | 'role' | 'instrument-state' | 'unknown-field' | 'field-type'
+  | 'version' | 'device' | 'role' | 'instrument' | 'unknown-field' | 'field-type'
   | 'params-missing' | 'params-unknown' | 'param-number' | 'param-range'
   | 'file-path' | 'file-address' | 'file-unknown'
   | 'text-missing' | 'text-long' | 'text-hidden' | 'text-address' | 'text-path'
@@ -563,19 +563,18 @@ export function readPreset(bytes: Uint8Array, rules: PresetRules): PresetReading
   }
   if (format !== 'suhina-preset') return refuse('not-a-preset', 'This is not a preset file from Suhina.')
 
+  const deviceId = text('device')
+  // Told before anything that saving again could correct, since that would not help.
+  if (deviceId === 'instrument') return refuse('instrument', 'Instrument presets cannot be sent yet.', 'device')
   const versionField = fields.get('version')
   const version = versionField?.kind === 'number' && /^[0-9]{1,9}$/.test(versionField.text) ? Number(versionField.text) : null
   if (version === null || !rules.presetVersions.includes(version)) {
-    return refuse('version', 'The preset was saved by a Suhina version this form does not know.', 'version')
+    return refuse('version', 'This preset is from an older or newer Suhina. Open it in the newest Suhina, save it again and choose the new file.', 'version')
   }
-  const deviceId = text('device')
   const device = rules.devices.find(rule => rule.id === deviceId)
   if (!device) {
     return refuse('device', deviceId === null ? 'The preset does not say which device it is for.'
       : `Suhina has no device called ${shown(deviceId)}.`, 'device')
-  }
-  if (fields.has('instrument')) {
-    return refuse('instrument-state', 'This preset has samples of its own. For now only presets that need no files of their own can be sent.', 'instrument')
   }
 
   const faults: PresetFault[] = []

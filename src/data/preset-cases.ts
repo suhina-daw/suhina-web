@@ -4,7 +4,7 @@
 /** Rules of the shape Suhina exports, for tests only: two made-up devices, not Suhina's own list. */
 export const FIXTURE_RULES = {
   schema: 1,
-  presetVersions: [1, 2, 3, 4],
+  presetVersions: [3, 4],
   maxFileBytes: 60000,
   maxFiles: 20,
   text: { name: 64, author: 64, artist: 64, description: 500, tag: 32, tags: 8 },
@@ -66,7 +66,7 @@ export const PRESET_CASES: readonly PresetCase[] = [
   { name: 'a full preset', file: json(GOOD), faults: [] },
   { name: 'the preset with line breaks and spaces', file: raw(`${JSON.stringify(GOOD, null, 2)}\r\n`), faults: [] },
   { name: 'no artist name and no description', file: without('artist', 'description'), faults: [] },
-  { name: 'the oldest version', file: good({ version: 1 }), faults: [] },
+  { name: 'the newest version', file: good({ version: 4 }), faults: [] },
   { name: 'values at both ends of the range', file: good({ params: { cutoff: 20, 'env.decay': 1, gain: 24 } }), faults: [] },
   { name: 'numbers with a decimal zero and an exponent', file: raw(GOOD_TEXT.replace('1800', '1.8e3').replace('0.25', '0.0')), faults: [] },
   { name: 'a file that ships with the device', file: json(CABINET), faults: [] },
@@ -111,6 +111,7 @@ export const PRESET_CASES: readonly PresetCase[] = [
 
   // Fields
   { name: 'an unknown field', file: good({ script: 'alert(1)' }), faults: ['unknown-field'] },
+  { name: 'a version whose values meant something else', file: good({ version: 2 }), faults: ['version'] },
   { name: 'a version from the future', file: good({ version: 99 }), faults: ['version'] },
   { name: 'a version that is a text', file: good({ version: '3' }), faults: ['version'] },
   { name: 'a version with a decimal part', file: raw(GOOD_TEXT.replace('"version":3', '"version":3.0')), faults: ['version'] },
@@ -119,7 +120,9 @@ export const PRESET_CASES: readonly PresetCase[] = [
   { name: 'a device named like a field every object has', file: good({ device: 'constructor' }), faults: ['device'] },
   { name: 'no device', file: without('device'), faults: ['device'] },
   { name: 'the role of another device', file: good({ role: 'instrument' }), faults: ['role'] },
-  { name: 'samples of its own', file: good({ instrument: { samples: ['a.wav'] } }), faults: ['instrument-state'] },
+  { name: "an Instrument's state on another device", file: good({ instrument: { samples: ['a.wav'] } }), faults: ['unknown-field'] },
+  { name: 'an Instrument preset', file: good({ device: 'instrument', role: 'instrument' }), faults: ['instrument'] },
+  { name: 'an Instrument preset with samples, of an old version', file: good({ version: 1, device: 'instrument', instrument: { sample: {} } }), faults: ['instrument'] },
   { name: 'a name that is a number', file: good({ name: 7 }), faults: ['field-type'] },
   { name: 'a description that is null', file: good({ description: null }), faults: ['field-type'] },
   { name: 'tags that are one text', file: good({ tags: 'warm' }), faults: ['field-type'] },
