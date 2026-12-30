@@ -392,8 +392,24 @@ function nameFaults(name: string, device: PresetDeviceRule | undefined, rules: P
   return []
 }
 
+/**
+ * A text as the file has it. Spaces of other widths, which some keyboards give, look the same as
+ * ordinary ones and are not taken in a file's name.
+ */
+function withPlainSpaces(text: string): string {
+  return text.replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ')
+}
+
 /** What is wrong with a preset's texts, the part a sender or a maintainer can correct. */
-export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRules): PresetFault[] {
+export function textFaults(given: PresetTexts, deviceId: string, rules: PresetRules): PresetFault[] {
+  // Checked as the file will have them, so that nothing new is wrong once it is written.
+  const texts: PresetTexts = {
+    name: withPlainSpaces(given.name),
+    author: withPlainSpaces(given.author),
+    artist: withPlainSpaces(given.artist),
+    description: withPlainSpaces(given.description),
+    tags: given.tags.map(withPlainSpaces),
+  }
   const faults: PresetFault[] = []
   const check = (field: Exclude<PresetTextField, 'tags'>, required: boolean) => {
     const text = texts[field]
@@ -630,8 +646,7 @@ export function readWritten(file: string): PresetDraft {
 
 /** The preset as a file: the known fields only, in one order, with the values as they were given. */
 export function writePreset(draft: PresetDraft): string {
-  // Spaces of other widths, which some keyboards give, look the same and are not taken in a file's name.
-  const quote = (text: string) => JSON.stringify(text.trim().replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' '))
+  const quote = (text: string) => JSON.stringify(withPlainSpaces(text).trim())
   const lines = [
     '  "format": "suhina-preset"',
     `  "version": ${draft.version}`,
