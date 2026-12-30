@@ -19,7 +19,7 @@ export interface PresetDeviceRule {
   role: PresetRole
   /** The files that ship with the device, as `builtin:<device>/<file>`. No other file is accepted. */
   files: string[]
-  /** The names of the presets Suhina already has for the device. */
+  /** The names of the presets Suhina already has for the device. Its rules file may leave them out. */
   presets: string[]
   params: PresetParamRule[]
 }
@@ -44,7 +44,8 @@ export type FaultCode =
   | 'version' | 'device' | 'role' | 'instrument-state' | 'unknown-field' | 'field-type'
   | 'params-missing' | 'params-unknown' | 'param-number' | 'param-range'
   | 'file-path' | 'file-address' | 'file-unknown'
-  | 'text-missing' | 'text-long' | 'text-hidden' | 'name-characters' | 'name-letters' | 'name-taken'
+  | 'text-missing' | 'text-long' | 'text-hidden' | 'text-address' | 'text-path'
+  | 'name-characters' | 'name-letters' | 'name-device' | 'name-taken'
   | 'name-twice' | 'tags-many' | 'tag-twice'
 
 export interface PresetFault {
@@ -337,6 +338,27 @@ export function presetFileName(preset: Pick<PresetDraft, 'name' | 'device'>): st
   return `${preset.name}.${preset.device}.preset.suhina`
 }
 
+/** The words of a text, each without the brackets and quotes it may start with. */
+function words(text: string): string[] {
+  return text.split(/\s+/).map(word => word.replace(/^[([<"']+/, ''))
+}
+
+/** Whether a text has a web address in it. A name with a period in it ("No.2") is not one. */
+export function hasAddress(text: string): boolean {
+  return words(text.toLowerCase()).some(word => word.includes('://') || word.startsWith('www.') || word.startsWith('mailto:'))
+}
+
+/** Whether a text has a file's path in it. A slash alone makes none: "mid/side" and "24/7" are words. */
+export function hasPath(text: string): boolean {
+  return words(text).some((word) => {
+    const parts = word.split(/[/\\]/)
+    return /^[A-Za-z]:[/\\]/.test(word)
+      || word.split('\\').length > 2
+      || (parts.length > 1 && (parts.includes('..') || parts[0] === '.' || parts[0] === '~'))
+      || (word.startsWith('/') && parts.filter(Boolean).length > 1)
+  })
+}
+
 const FIELD_NAMES: Record<PresetTextField, string> = {
   name: 'name', author: 'author', artist: 'artist name', description: 'description', tags: 'tags',
 }
@@ -344,7 +366,7 @@ const FIELD_NAMES: Record<PresetTextField, string> = {
 /** The longest file name Linux and macOS take, in bytes. */
 const MAX_FILE_NAME_BYTES = 255
 
-function nameFaults(name: string, device: PresetDeviceRule | undefined): PresetFault[] {
+function nameFaults(name: string, device: PresetDeviceRule | undefined, rules: PresetRules): PresetFault[] {
   const fault = (code: FaultCode, message: string): PresetFault => ({ code, field: 'name', message })
   // The name is also the file's name, so what a file name cannot have on Windows is refused here.
   if (/[/\\:*?"<>|]/.test(name) || name.startsWith('.') || name.endsWith('.')) {
@@ -359,6 +381,10 @@ function nameFaults(name: string, device: PresetDeviceRule | undefined): PresetF
   }
   const key = presetKey(name)
   if (!key) return [fault('name-letters', 'The name needs at least one letter from a to z or a digit.')]
+  // In a list, a preset called Reverb and the device Reverb would look the same.
+  if (rules.devices.some(known => known.name.toLowerCase() === name.toLowerCase())) {
+    return [fault('name-device', "This is the name of one of Suhina's devices. Please choose another name.")]
+  }
   if (device?.presets.some(taken => presetKey(taken) === key)) {
     return [fault('name-taken', `Suhina already has a ${device.name} preset with this name.`)]
   }
@@ -377,8 +403,12 @@ export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRu
       faults.push({ code: 'text-hidden', field, message: `The ${FIELD_NAMES[field]} has a character that cannot be seen. Some emoji have them too.` })
     } else if (textLength(text.trim()) > most) {
       faults.push({ code: 'text-long', field, message: `The ${FIELD_NAMES[field]} can have at most ${most} characters.` })
+    } else if (hasAddress(text)) {
+      faults.push({ code: 'text-address', field, message: `The ${FIELD_NAMES[field]} has a web address in it. Please take it out.` })
+    } else if (hasPath(text)) {
+      faults.push({ code: 'text-path', field, message: `The ${FIELD_NAMES[field]} has a path to a file in it. Please take it out.` })
     } else if (field === 'name') {
-      faults.push(...nameFaults(text.trim(), rules.devices.find(device => device.id === deviceId)))
+      faults.push(...nameFaults(text.trim(), rules.devices.find(device => device.id === deviceId), rules))
     }
   }
   check('name', true)
@@ -393,6 +423,8 @@ export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRu
   else if (tags.some(hasHidden)) tag('text-hidden', 'A tag has a character that cannot be seen. Some emoji have them too.')
   else if (tags.some(text => !text.trim())) tag('text-missing', 'A tag is empty.')
   else if (tags.some(text => textLength(text.trim()) > rules.text.tag)) tag('text-long', `A tag can have at most ${rules.text.tag} characters.`)
+  else if (tags.some(hasAddress)) tag('text-address', 'A tag has a web address in it. Please take it out.')
+  else if (tags.some(hasPath)) tag('text-path', 'A tag has a path to a file in it. Please take it out.')
   else if (new Set(tags.map(text => text.trim().toLowerCase())).size !== tags.length) tag('tag-twice', 'The same tag is there twice.')
   return faults
 }
