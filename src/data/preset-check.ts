@@ -326,7 +326,8 @@ function parseStrictJson(source: string): Json {
 // Texts
 
 const RESERVED_FILE_NAMES = new Set(['CON', 'PRN', 'AUX', 'NUL',
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(number => [`COM${number}`, `LPT${number}`])])
+  // Windows reads a raised digit as the digit.
+  ...Array.from('123456789\u00b9\u00b2\u00b3').flatMap(digit => [`COM${digit}`, `LPT${digit}`])])
 
 /** The part of a stock preset's key its name gives: "Warm FM Bass" is `warm-fm-bass`. */
 export function presetKey(name: string): string {
@@ -629,7 +630,8 @@ export function readWritten(file: string): PresetDraft {
 
 /** The preset as a file: the known fields only, in one order, with the values as they were given. */
 export function writePreset(draft: PresetDraft): string {
-  const quote = (text: string) => JSON.stringify(text.trim())
+  // Spaces of other widths, which some keyboards give, look the same and are not taken in a file's name.
+  const quote = (text: string) => JSON.stringify(text.trim().replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' '))
   const lines = [
     '  "format": "suhina-preset"',
     `  "version": ${draft.version}`,

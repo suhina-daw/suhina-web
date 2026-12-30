@@ -183,6 +183,7 @@ export const PRESET_CASES: readonly PresetCase[] = [
   { name: 'a path from the root', file: good({ description: 'See /etc/passwd' }), faults: ['text-path'] },
   { name: 'a path in a tag', file: good({ tags: ['./sounds'] }), faults: ['text-path'] },
   { name: 'a name Windows keeps', file: good({ name: 'con.warm' }), faults: ['name-characters'] },
+  { name: 'a name Windows keeps, with a raised digit', file: good({ name: 'com\u00b9' }), faults: ['name-characters'] },
   { name: 'a name that ends in a period', file: good({ name: 'Warm.' }), faults: ['name-characters'] },
   { name: 'a name with nothing for a key', file: good({ name: '夜' }), faults: ['name-letters'] },
   { name: 'a name Suhina already has', file: good({ name: 'soft  start' }), faults: ['name-taken'] },
