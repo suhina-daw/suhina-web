@@ -349,14 +349,22 @@ export function hasAddress(text: string): boolean {
   return words(text.toLowerCase()).some(word => word.includes('://') || word.startsWith('www.') || word.startsWith('mailto:'))
 }
 
-/** Whether a text has a file's path in it. A slash alone makes none: "mid/side" and "24/7" are words. */
+/** Whether a part of a path ends as a file's name does: "take.wav" but not "No.2". */
+function namesFile(part: string): boolean {
+  return /[^]\.[A-Za-z][^.]*$/.test(part)
+}
+
+/**
+ * Whether a text has a file's path in it. A slash alone makes none: "mid/side", "24/7" and "/pad"
+ * are words, and "/take.wav" is a file.
+ */
 export function hasPath(text: string): boolean {
   return words(text).some((word) => {
     const parts = word.split(/[/\\]/)
     return /^[A-Za-z]:[/\\]/.test(word)
       || word.split('\\').length > 2
       || (parts.length > 1 && (parts.includes('..') || parts[0] === '.' || parts[0] === '~'))
-      || (word.startsWith('/') && parts.filter(Boolean).length > 1)
+      || (word.startsWith('/') && (parts.filter(Boolean).length > 1 || parts.some(namesFile)))
   })
 }
 

@@ -76,7 +76,7 @@ export const PRESET_CASES: readonly PresetCase[] = [
   { name: 'backticks and mentions in a name, which stay text', file: good({ name: '``` @someone #1' }), faults: [] },
   { name: 'escaped characters that are ordinary', file: raw(GOOD_TEXT.replace('For soft', '\\u0046or \\"soft\\"')), faults: [] },
   { name: "a device's name with more after it", file: good({ name: 'Test Synth Wash' }), faults: [] },
-  { name: 'slashes and periods in ordinary words', file: good({ description: 'Mid/side, 24/7, and/or No.2 at 1:2. Back\\slash / alone', tags: ['mid/side'] }), faults: [] },
+  { name: 'slashes and periods in ordinary words', file: good({ description: 'Mid/side, 24/7, and/or No.2 at 1:2. Back\\slash / alone, /pad and /No.2', tags: ['mid/side'] }), faults: [] },
   { name: 'exactly as many characters as a name can have', file: good({ name: 'ä'.repeat(63) + 'a' }), faults: [] },
 
   // Not a preset file at all
@@ -184,6 +184,7 @@ export const PRESET_CASES: readonly PresetCase[] = [
   { name: 'a Windows path', file: good({ description: 'From C:\\Sounds\\a.wav' }), faults: ['text-path'] },
   { name: 'a path from the home folder', file: good({ artist: '~/Music' }), faults: ['text-path'] },
   { name: 'a path from the root', file: good({ description: 'See /etc/passwd' }), faults: ['text-path'] },
+  { name: 'a file at the root', file: good({ description: 'Cut from (/take.wav' }), faults: ['text-path'] },
   { name: 'a path in a tag', file: good({ tags: ['./sounds'] }), faults: ['text-path'] },
   { name: 'a name Windows keeps', file: good({ name: 'con.warm' }), faults: ['name-characters'] },
   { name: 'a name Windows keeps, with a raised digit', file: good({ name: 'com\u00b9' }), faults: ['name-characters'] },
