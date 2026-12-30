@@ -96,6 +96,19 @@ test('a preset is ready only when the file it becomes fits', async () => {
   assert.deepEqual(codes(allFaults(rows, exact)), [[]])
 })
 
+test('texts are checked as the file will have them, with ordinary spaces', async () => {
+  const wide = String.fromCodePoint(0xa0)
+  for (const [change, code] of [
+    [{ tags: ['warm pad', `warm${wide}pad`] }, 'tag-twice'],
+    [{ name: `Test${wide}Synth` }, 'name-device'],
+  ] as const) {
+    const { rows } = await readChosenFiles([chosen('a.json', bytesOf(change))], 20, rules)
+    assert.deepEqual(allFaults(rows, rules)[0]!.map(fault => fault.code), [code])
+    const sent = checkPreset(new TextEncoder().encode(presetTexts(rows)[0]!), rules)
+    assert.deepEqual(sent.ok ? [] : sent.faults.map(fault => fault.code), [code])
+  }
+})
+
 test('the server\'s answers become plain messages beside the right preset', () => {
   const refused = presetSubmitError(400, { error: 'x', fields: { cc0: ['Please agree.', 7] }, presets: [
     { index: 1, faults: [{ field: 'name', message: 'Taken.' }, { field: 'params', message: 'Out of range.' }, { message: 5 }] },

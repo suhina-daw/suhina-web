@@ -43,6 +43,13 @@ test('numbers keep the way they were written', () => {
   assert.match(checked.text, /"env\.decay": 0\.0,/)
 })
 
+test('spaces of other widths become ordinary ones in the file', () => {
+  const text = new TextDecoder().decode(good).replace('Warm Room', 'Warm\u00a0Room\u3000Two')
+  const checked = checkPreset(encode(text), rules)
+  assert.ok(checked.ok)
+  assert.equal(checked.draft.name, 'Warm Room Two')
+})
+
 test('a file whose texts are at fault can still be corrected', () => {
   const file = JSON.parse(new TextDecoder().decode(good)) as Record<string, unknown>
   delete file['author']

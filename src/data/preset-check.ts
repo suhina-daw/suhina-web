@@ -19,7 +19,7 @@ export interface PresetDeviceRule {
   role: PresetRole
   /** The files that ship with the device, as `builtin:<device>/<file>`. No other file is accepted. */
   files: string[]
-  /** The names of the presets Suhina already has for the device. */
+  /** The names of the presets Suhina already has for the device. Its rules file may leave them out. */
   presets: string[]
   params: PresetParamRule[]
 }
@@ -41,10 +41,11 @@ export const TEXT_FIELDS: readonly PresetTextField[] = ['name', 'author', 'artis
 
 export type FaultCode =
   | 'empty' | 'too-large' | 'zip' | 'not-json' | 'duplicate-key' | 'too-deep' | 'not-a-preset' | 'drum-kit'
-  | 'version' | 'device' | 'role' | 'instrument-state' | 'unknown-field' | 'field-type'
+  | 'version' | 'device' | 'role' | 'instrument' | 'unknown-field' | 'field-type'
   | 'params-missing' | 'params-unknown' | 'param-number' | 'param-range'
   | 'file-path' | 'file-address' | 'file-unknown'
-  | 'text-missing' | 'text-long' | 'text-hidden' | 'name-characters' | 'name-letters' | 'name-taken'
+  | 'text-missing' | 'text-long' | 'text-hidden' | 'text-address' | 'text-path'
+  | 'name-characters' | 'name-letters' | 'name-device' | 'name-taken'
   | 'name-twice' | 'tags-many' | 'tag-twice'
 
 export interface PresetFault {
@@ -325,7 +326,8 @@ function parseStrictJson(source: string): Json {
 // Texts
 
 const RESERVED_FILE_NAMES = new Set(['CON', 'PRN', 'AUX', 'NUL',
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(number => [`COM${number}`, `LPT${number}`])])
+  // Windows reads a raised digit as the digit.
+  ...Array.from('123456789\u00b9\u00b2\u00b3').flatMap(digit => [`COM${digit}`, `LPT${digit}`])])
 
 /** The part of a stock preset's key its name gives: "Warm FM Bass" is `warm-fm-bass`. */
 export function presetKey(name: string): string {
@@ -337,6 +339,35 @@ export function presetFileName(preset: Pick<PresetDraft, 'name' | 'device'>): st
   return `${preset.name}.${preset.device}.preset.suhina`
 }
 
+/** The words of a text, each without the brackets and quotes it may start with. */
+function words(text: string): string[] {
+  return text.split(/\s+/).map(word => word.replace(/^[([<"']+/, ''))
+}
+
+/** Whether a text has a web address in it. A name with a period in it ("No.2") is not one. */
+export function hasAddress(text: string): boolean {
+  return words(text.toLowerCase()).some(word => word.includes('://') || word.startsWith('www.') || word.startsWith('mailto:'))
+}
+
+/** Whether a part of a path ends as a file's name does: "take.wav" but not "No.2". */
+function namesFile(part: string): boolean {
+  return /[^]\.[A-Za-z][^.]*$/.test(part)
+}
+
+/**
+ * Whether a text has a file's path in it. A slash alone makes none: "mid/side", "24/7" and "/pad"
+ * are words, and "/take.wav" is a file.
+ */
+export function hasPath(text: string): boolean {
+  return words(text).some((word) => {
+    const parts = word.split(/[/\\]/)
+    return /^[A-Za-z]:[/\\]/.test(word)
+      || word.split('\\').length > 2
+      || (parts.length > 1 && (parts.includes('..') || parts[0] === '.' || parts[0] === '~'))
+      || (word.startsWith('/') && (parts.filter(Boolean).length > 1 || parts.some(namesFile)))
+  })
+}
+
 const FIELD_NAMES: Record<PresetTextField, string> = {
   name: 'name', author: 'author', artist: 'artist name', description: 'description', tags: 'tags',
 }
@@ -344,7 +375,7 @@ const FIELD_NAMES: Record<PresetTextField, string> = {
 /** The longest file name Linux and macOS take, in bytes. */
 const MAX_FILE_NAME_BYTES = 255
 
-function nameFaults(name: string, device: PresetDeviceRule | undefined): PresetFault[] {
+function nameFaults(name: string, device: PresetDeviceRule | undefined, rules: PresetRules): PresetFault[] {
   const fault = (code: FaultCode, message: string): PresetFault => ({ code, field: 'name', message })
   // The name is also the file's name, so what a file name cannot have on Windows is refused here.
   if (/[/\\:*?"<>|]/.test(name) || name.startsWith('.') || name.endsWith('.')) {
@@ -359,14 +390,34 @@ function nameFaults(name: string, device: PresetDeviceRule | undefined): PresetF
   }
   const key = presetKey(name)
   if (!key) return [fault('name-letters', 'The name needs at least one letter from a to z or a digit.')]
+  // In a list, a preset called Reverb and the device Reverb would look the same.
+  if (rules.devices.some(known => known.name.toLowerCase() === name.toLowerCase())) {
+    return [fault('name-device', "This is the name of one of Suhina's devices. Please choose another name.")]
+  }
   if (device?.presets.some(taken => presetKey(taken) === key)) {
     return [fault('name-taken', `Suhina already has a ${device.name} preset with this name.`)]
   }
   return []
 }
 
+/**
+ * A text as the file has it. Spaces of other widths, which some keyboards give, look the same as
+ * ordinary ones and are not taken in a file's name.
+ */
+function withPlainSpaces(text: string): string {
+  return text.replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ')
+}
+
 /** What is wrong with a preset's texts, the part a sender or a maintainer can correct. */
-export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRules): PresetFault[] {
+export function textFaults(given: PresetTexts, deviceId: string, rules: PresetRules): PresetFault[] {
+  // Checked as the file will have them, so that nothing new is wrong once it is written.
+  const texts: PresetTexts = {
+    name: withPlainSpaces(given.name),
+    author: withPlainSpaces(given.author),
+    artist: withPlainSpaces(given.artist),
+    description: withPlainSpaces(given.description),
+    tags: given.tags.map(withPlainSpaces),
+  }
   const faults: PresetFault[] = []
   const check = (field: Exclude<PresetTextField, 'tags'>, required: boolean) => {
     const text = texts[field]
@@ -377,8 +428,12 @@ export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRu
       faults.push({ code: 'text-hidden', field, message: `The ${FIELD_NAMES[field]} has a character that cannot be seen. Some emoji have them too.` })
     } else if (textLength(text.trim()) > most) {
       faults.push({ code: 'text-long', field, message: `The ${FIELD_NAMES[field]} can have at most ${most} characters.` })
+    } else if (hasAddress(text)) {
+      faults.push({ code: 'text-address', field, message: `The ${FIELD_NAMES[field]} has a web address in it. Please take it out.` })
+    } else if (hasPath(text)) {
+      faults.push({ code: 'text-path', field, message: `The ${FIELD_NAMES[field]} has a path to a file in it. Please take it out.` })
     } else if (field === 'name') {
-      faults.push(...nameFaults(text.trim(), rules.devices.find(device => device.id === deviceId)))
+      faults.push(...nameFaults(text.trim(), rules.devices.find(device => device.id === deviceId), rules))
     }
   }
   check('name', true)
@@ -393,6 +448,8 @@ export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRu
   else if (tags.some(hasHidden)) tag('text-hidden', 'A tag has a character that cannot be seen. Some emoji have them too.')
   else if (tags.some(text => !text.trim())) tag('text-missing', 'A tag is empty.')
   else if (tags.some(text => textLength(text.trim()) > rules.text.tag)) tag('text-long', `A tag can have at most ${rules.text.tag} characters.`)
+  else if (tags.some(hasAddress)) tag('text-address', 'A tag has a web address in it. Please take it out.')
+  else if (tags.some(hasPath)) tag('text-path', 'A tag has a path to a file in it. Please take it out.')
   else if (new Set(tags.map(text => text.trim().toLowerCase())).size !== tags.length) tag('tag-twice', 'The same tag is there twice.')
   return faults
 }
@@ -514,19 +571,18 @@ export function readPreset(bytes: Uint8Array, rules: PresetRules): PresetReading
   }
   if (format !== 'suhina-preset') return refuse('not-a-preset', 'This is not a preset file from Suhina.')
 
+  const deviceId = text('device')
+  // Told before anything that saving again could correct, since that would not help.
+  if (deviceId === 'instrument') return refuse('instrument', 'Instrument presets cannot be sent yet.', 'device')
   const versionField = fields.get('version')
   const version = versionField?.kind === 'number' && /^[0-9]{1,9}$/.test(versionField.text) ? Number(versionField.text) : null
   if (version === null || !rules.presetVersions.includes(version)) {
-    return refuse('version', 'The preset was saved by a Suhina version this form does not know.', 'version')
+    return refuse('version', 'This preset is from an older or newer Suhina. Open it in the newest Suhina, save it again and choose the new file.', 'version')
   }
-  const deviceId = text('device')
   const device = rules.devices.find(rule => rule.id === deviceId)
   if (!device) {
     return refuse('device', deviceId === null ? 'The preset does not say which device it is for.'
       : `Suhina has no device called ${shown(deviceId)}.`, 'device')
-  }
-  if (fields.has('instrument')) {
-    return refuse('instrument-state', 'This preset has samples of its own. For now only presets that need no files of their own can be sent.', 'instrument')
   }
 
   const faults: PresetFault[] = []
@@ -597,7 +653,7 @@ export function readWritten(file: string): PresetDraft {
 
 /** The preset as a file: the known fields only, in one order, with the values as they were given. */
 export function writePreset(draft: PresetDraft): string {
-  const quote = (text: string) => JSON.stringify(text.trim())
+  const quote = (text: string) => JSON.stringify(withPlainSpaces(text).trim())
   const lines = [
     '  "format": "suhina-preset"',
     `  "version": ${draft.version}`,
