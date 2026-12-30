@@ -31,7 +31,8 @@ const open = ref(new Set<number>())
 const sharedAuthor = ref('')
 const sharedArtist = ref('')
 const agreed = ref(false)
-const contactChoice = ref<ContactChoice>('none')
+// Presets always come with a contact, so there is no choice of giving none.
+const contactChoice = ref<ContactChoice>('email')
 const contactValue = ref('')
 const turnstileToken = ref('')
 
@@ -76,6 +77,12 @@ function fileFaults(index: number): PresetFault[] {
   const texts = ['name', 'author', 'artist', 'description', 'tags']
   return (faults.value[index] ?? []).filter(fault => !texts.includes(fault.field))
 }
+
+/** Shown after a try to send, until the contact is right. */
+const contactFaults = computed(() => {
+  const fault = contactError(contactChoice.value, contactValue.value)
+  return fieldErrors.value['contact.value'] && fault ? [fault] : []
+})
 
 const FIELD_LABELS: Record<string, string> = {
   name: 'name', author: 'author', artist: 'artist name', description: 'description', tags: 'tags',
@@ -201,7 +208,7 @@ async function handleSubmit() {
   form.set('payload', JSON.stringify({
     turnstileToken: turnstileToken.value,
     cc0: true,
-    ...(contactChoice.value === 'none' ? {} : { contact: { kind: contactChoice.value, value: contactValue.value.trim() } }),
+    contact: { kind: contactChoice.value, value: contactValue.value.trim() },
   }))
   presetTexts(rows.value).forEach((text, index) => {
     form.append('presets', new Blob([text], { type: 'application/json' }), `${index + 1}.json`)
@@ -239,8 +246,6 @@ function resetForm() {
   notices.value = []
   open.value.clear()
   agreed.value = false
-  contactChoice.value = 'none'
-  contactValue.value = ''
   errorMessage.value = ''
   fieldErrors.value = {}
 }
@@ -546,10 +551,11 @@ onUnmounted(() => turnstile.showIn(null))
         v-model:choice="contactChoice"
         v-model:value="contactValue"
         id-prefix="preset"
-        :errors="fieldErrors['contact.value'] ?? []"
+        required
+        :errors="contactFaults"
       >
-        Can we contact you if we have questions? Only maintainers see this. It is never published
-        and is deleted once your presets are approved or rejected.
+        A maintainer may need to ask you about a preset before it is added. Only maintainers see
+        this. It is never published and is deleted once your presets are approved or rejected.
       </ContactFields>
 
       <fieldset class="contact-fieldset">
