@@ -1,6 +1,6 @@
 // What the preset form does with the files a sender chooses, apart from showing them.
 import {
-  NAME_TWICE, TEXT_FIELDS, nameClashes, parsePresetRules, readPreset, textFaults, writePreset,
+  NAME_TWICE, TEXT_FIELDS, draftFaults, nameClashes, parsePresetRules, readPreset, writePreset,
 } from './preset-check.ts'
 import type { PresetDraft, PresetFault, PresetRules } from './preset-check.ts'
 import { MAX_ZIP_BYTES, isZip, readZip } from './zip.ts'
@@ -10,7 +10,7 @@ export interface PresetRow {
   key: number
   fileName: string
   draft: PresetDraft | null
-  /** The faults of the file. Those of the texts are found again after each edit, by `rowFaults`. */
+  /** The faults of the file. Those of the texts are found again after each edit, by `allFaults`. */
   fileFaults: PresetFault[]
   /** The tags as the sender types them, separated by commas. */
   tagText: string
@@ -128,7 +128,7 @@ export function allFaults(rows: readonly PresetRow[], rules: PresetRules): Prese
   const clashes = nameClashes(rows.map(row => row.draft))
   return rows.map((row, index) => {
     if (!row.draft) return row.fileFaults
-    const faults = [...textFaults(row.draft, row.draft.device, rules), ...(clashes.has(index) ? [NAME_TWICE] : [])]
+    const faults = [...draftFaults(row.draft, rules), ...(clashes.has(index) ? [NAME_TWICE] : [])]
     const known = new Set(faults.map(fault => fault.message))
     return [...faults, ...row.serverFaults.filter(fault => !known.has(fault.message))]
   })

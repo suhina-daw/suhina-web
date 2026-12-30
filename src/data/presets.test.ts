@@ -76,6 +76,26 @@ test('edits clear their faults, and what is sent passes the whole check', async 
   assert.deepEqual(sent[0]!.ok && sent[0]!.draft.tags, ['cold', 'pad'])
 })
 
+test('a preset is ready only when the file it becomes fits', async () => {
+  const file = bytesOf()
+  const written = checkPreset(file, rules)
+  assert.ok(written.ok)
+  const size = new TextEncoder().encode(written.text).length
+  assert.ok(size > file.length)
+  const codes = (found: ReturnType<typeof allFaults>) => found.map(faults => faults.map(fault => fault.code))
+  // The chosen file fits, and the one written from it does not.
+  const tight = { ...rules, maxFileBytes: size - 1 }
+  const { rows } = await readChosenFiles([chosen('a.json', file)], 20, tight)
+  assert.deepEqual(codes(allFaults(rows, tight)), [['too-large']])
+  // An edit can make a preset too large, and another one can make it fit again.
+  const exact = { ...rules, maxFileBytes: size }
+  assert.deepEqual(codes(allFaults(rows, exact)), [[]])
+  rows[0]!.draft!.description += ' Ää'
+  assert.deepEqual(codes(allFaults(rows, exact)), [['too-large']])
+  rows[0]!.draft!.description = ''
+  assert.deepEqual(codes(allFaults(rows, exact)), [[]])
+})
+
 test('the server\'s answers become plain messages beside the right preset', () => {
   const refused = presetSubmitError(400, { error: 'x', fields: { cc0: ['Please agree.', 7] }, presets: [
     { index: 1, faults: [{ field: 'name', message: 'Taken.' }, { field: 'params', message: 'Out of range.' }, { message: 5 }] },

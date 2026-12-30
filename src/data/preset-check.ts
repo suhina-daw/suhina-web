@@ -397,6 +397,19 @@ export function textFaults(texts: PresetTexts, deviceId: string, rules: PresetRu
   return faults
 }
 
+/**
+ * What is wrong with a preset that can still be edited: its texts, and the size of the file it
+ * becomes. That file can be larger than the one it came from, since it is written with line breaks
+ * and with the texts as they are now.
+ */
+export function draftFaults(draft: PresetDraft, rules: PresetRules): PresetFault[] {
+  const faults = textFaults(draft, draft.device, rules)
+  if (new TextEncoder().encode(writePreset(draft)).length > rules.maxFileBytes) {
+    faults.push({ code: 'too-large', field: 'file', message: `The preset is too large. It can be at most ${rules.maxFileBytes} bytes.` })
+  }
+  return faults
+}
+
 /** The presets of one submission whose names collide, by their place in `drafts`. */
 export function nameClashes(drafts: readonly (Pick<PresetDraft, 'name' | 'device'> | null)[]): Set<number> {
   const seen = new Map<string, number>()
@@ -554,7 +567,7 @@ export function readPreset(bytes: Uint8Array, rules: PresetRules): PresetReading
     params: [...params.entries].map(([id, value]) => ({ id, value: value.kind === 'number' ? value.text : '' })),
     file,
   }
-  return { draft, faults: textFaults(draft, device.id, rules) }
+  return { draft, faults: draftFaults(draft, rules) }
 }
 
 /** Reads back a file `writePreset` wrote. For files that passed the check once: it checks nothing. */

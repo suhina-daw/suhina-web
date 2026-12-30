@@ -91,7 +91,8 @@ const FIELD_LABELS: Record<string, string> = {
 /** What a closed row says: which of its fields need the sender. */
 function rowState(index: number): string {
   const fields = [...new Set((faults.value[index] ?? []).map(fault => FIELD_LABELS[fault.field]).filter(Boolean))]
-  return fields.length ? `Please check: ${fields.join(', ')}` : 'Ready to send'
+  if (fields.length) return `Please check: ${fields.join(', ')}`
+  return faults.value[index]?.length ? 'This preset needs a change' : 'Ready to send'
 }
 
 async function loadRules() {
@@ -190,7 +191,7 @@ async function showErrors(message: string) {
 }
 
 async function handleSubmit() {
-  if (submitting.value || !rules.value) return
+  if (submitting.value || reading.value || !rules.value) return
   errorMessage.value = ''
   const errors: Record<string, string[]> = {}
   if (!rows.value.length) errors.presets = ['Please choose at least one preset.']
@@ -214,6 +215,7 @@ async function handleSubmit() {
     form.append('presets', new Blob([text], { type: 'application/json' }), `${index + 1}.json`)
   })
 
+  let problem = ''
   submitting.value = true
   try {
     const response = await fetch(apiUrl, { method: 'POST', body: form })
@@ -230,14 +232,16 @@ async function handleSubmit() {
       row.serverFaults = refused.presets.get(index) ?? []
     })
     fieldErrors.value = refused.fields
-    await showErrors(refused.message)
+    problem = refused.message
   } catch {
-    await showErrors('The presets could not be sent. Please check your connection and try again.')
+    problem = 'The presets could not be sent. Please check your connection and try again.'
   } finally {
     submitting.value = false
     // A verification is good for one try, whatever came of it.
     if (!submittedId.value) turnstile.renew()
   }
+  // Only now: a field that is still locked cannot take the focus.
+  if (problem) await showErrors(problem)
 }
 
 function resetForm() {
@@ -329,265 +333,293 @@ onUnmounted(() => turnstile.showIn(null))
         {{ errorMessage }}
       </div>
 
-      <fieldset class="contact-fieldset">
-        <legend>Your presets <span aria-hidden="true">*</span></legend>
-        <p
-          id="preset-files-help"
-          class="contact-help"
-        >
-          In Suhina, choose <strong>Save as preset…</strong> in a device's menu. The file goes to
-          your <code>Documents/Suhina/Presets</code> folder. Choose up to
-          {{ rules?.maxFiles ?? 20 }} preset files here, or a zip file with presets in it.
-        </p>
-        <input
-          id="preset-files"
-          class="sr-only"
-          type="file"
-          multiple
-          aria-describedby="preset-files-help"
-          :aria-invalid="fieldErrors.presets ? 'true' : undefined"
-          :disabled="rulesState !== 'ready' || reading"
-          @change="handleFiles"
-        >
-        <label
-          for="preset-files"
-          class="btn-secondary file-button"
-        >{{ rows.length ? 'Add more files' : 'Choose files' }}</label>
-        <div
-          v-if="rulesState === 'failed'"
-          class="field-error"
-          role="alert"
-        >
-          The list of Suhina's devices could not be loaded, so presets cannot be checked.
-          <button
-            type="button"
-            class="btn-link"
-            @click="loadRules"
-          >
-            Try again
-          </button>
-        </div>
-        <p
-          v-for="message in fieldErrors.presets ?? []"
-          :key="message"
-          class="field-error"
-        >
-          {{ message }}
-        </p>
-        <div role="status">
+      <!-- Locked while the presets are on their way: a change made then would not be sent. -->
+      <fieldset
+        class="form-body"
+        :disabled="submitting"
+      >
+        <fieldset class="contact-fieldset">
+          <legend>Your presets <span aria-hidden="true">*</span></legend>
           <p
-            v-for="notice in notices"
-            :key="notice.fileName + notice.message"
-            :class="notice.refused ? 'field-error' : 'contact-help'"
-          >
-            <strong v-if="notice.fileName">{{ notice.fileName }}: </strong>{{ notice.message }}
-          </p>
-          <p
-            v-if="summary"
+            id="preset-files-help"
             class="contact-help"
           >
-            {{ summary }}
+            In Suhina, choose <strong>Save as preset…</strong> in a device's menu. The file goes to
+            your <code>Documents/Suhina/Presets</code> folder. Choose up to
+            {{ rules?.maxFiles ?? 20 }} preset files here, or a zip file with presets in it.
           </p>
-        </div>
-      </fieldset>
-
-      <fieldset
-        v-if="rows.length > 1"
-        class="contact-fieldset"
-      >
-        <legend>For all presets</legend>
-        <p class="contact-help">
-          What you write here goes to every preset. You can still change one by itself below.
-        </p>
-        <div class="row-names">
-          <div class="field">
-            <label for="shared-author">Author</label>
-            <input
-              id="shared-author"
-              type="text"
-              autocomplete="off"
-              :value="sharedAuthor"
-              :maxlength="rules?.text.author"
-              @input="shareText('author', ($event.target as HTMLInputElement).value)"
-            >
-          </div>
-          <div class="field">
-            <label for="shared-artist">Artist name (optional)</label>
-            <input
-              id="shared-artist"
-              type="text"
-              autocomplete="off"
-              :value="sharedArtist"
-              :maxlength="rules?.text.artist"
-              @input="shareText('artist', ($event.target as HTMLInputElement).value)"
-            >
-          </div>
-        </div>
-      </fieldset>
-
-      <ul
-        v-if="rows.length"
-        class="preset-list"
-        aria-label="Chosen presets"
-      >
-        <li
-          v-for="(row, index) in rows"
-          :key="row.key"
-          class="preset-row"
-          :data-faulty="fileFaults(index).length ? '' : undefined"
-        >
-          <div class="preset-head">
-            <div class="preset-title">
-              <strong>{{ row.draft?.name.trim() || row.fileName }}</strong>
-              <span
-                v-if="row.draft"
-                class="contact-help"
-              >{{ deviceName(row) }}</span>
-              <span
-                v-if="row.draft"
-                :class="faults[index]?.length ? 'field-error' : 'contact-help'"
-              >{{ rowState(index) }}</span>
-            </div>
-            <div class="preset-actions">
-              <button
-                v-if="row.draft"
-                type="button"
-                class="btn-link"
-                :aria-expanded="open.has(row.key)"
-                :aria-controls="`preset-${row.key}`"
-                @click="toggle(row.key)"
-              >
-                {{ open.has(row.key) ? 'Close' : 'Edit details' }}<span class="sr-only"> of {{ row.draft.name || row.fileName }}</span>
-              </button>
-              <button
-                type="button"
-                class="btn-link"
-                data-remove
-                @click="removeRow(index)"
-              >
-                Remove<span class="sr-only"> {{ row.draft?.name || row.fileName }}</span>
-              </button>
-            </div>
-          </div>
-
-          <p
-            v-for="fault in fileFaults(index)"
-            :key="fault.message"
-            class="field-error"
+          <input
+            id="preset-files"
+            class="sr-only"
+            type="file"
+            multiple
+            aria-describedby="preset-files-help"
+            :aria-invalid="fieldErrors.presets ? 'true' : undefined"
+            :disabled="rulesState !== 'ready' || reading"
+            @change="handleFiles"
           >
-            {{ fault.message }}
-          </p>
-
+          <label
+            for="preset-files"
+            class="btn-secondary file-button"
+          >{{ rows.length ? 'Add more files' : 'Choose files' }}</label>
           <div
-            v-if="row.draft && rules && open.has(row.key)"
-            :id="`preset-${row.key}`"
-            class="preset-fields"
+            v-if="rulesState === 'failed'"
+            class="field-error"
+            role="alert"
           >
-            <div
-              v-for="field in (['name', 'author', 'artist', 'description', 'tags'] as const)"
-              :key="field"
-              class="field"
-              :class="{ wide: field === 'name' || field === 'description' || field === 'tags' }"
-            >
-              <label :for="`preset-${row.key}-${field}`">
-                <template v-if="field === 'name'">Name <span aria-hidden="true">*</span></template>
-                <template v-else-if="field === 'author'">Author <span aria-hidden="true">*</span></template>
-                <template v-else-if="field === 'artist'">Artist name (optional)</template>
-                <template v-else-if="field === 'description'">Description (optional)</template>
-                <template v-else>Tags, with commas between them <span aria-hidden="true">*</span></template>
-              </label>
-              <textarea
-                v-if="field === 'description'"
-                :id="`preset-${row.key}-${field}`"
-                rows="2"
-                :value="row.draft.description"
-                :maxlength="rules.text.description"
-                placeholder="What it is for, and what to play through it"
-                :aria-invalid="fieldFaults(index, field).length ? 'true' : undefined"
-                :aria-describedby="`preset-${row.key}-${field}-note`"
-                @input="edit(row, field, ($event.target as HTMLTextAreaElement).value)"
-              />
-              <input
-                v-else
-                :id="`preset-${row.key}-${field}`"
-                type="text"
-                autocomplete="off"
-                :required="field !== 'artist'"
-                :value="field === 'tags' ? row.tagText : row.draft[field]"
-                :placeholder="field === 'tags' ? 'warm, pad, slow' : undefined"
-                :aria-invalid="fieldFaults(index, field).length ? 'true' : undefined"
-                :aria-describedby="`preset-${row.key}-${field}-note`"
-                @input="edit(row, field, ($event.target as HTMLInputElement).value)"
-              >
-              <div :id="`preset-${row.key}-${field}-note`">
-                <p
-                  v-if="field === 'artist'"
-                  class="contact-help"
-                >
-                  Shown in Suhina in place of the author.
-                </p>
-                <p
-                  v-for="fault in fieldFaults(index, field)"
-                  :key="fault.message"
-                  class="field-error"
-                >
-                  {{ fault.message }}
-                </p>
-              </div>
-            </div>
+            The list of Suhina's devices could not be loaded, so presets cannot be checked.
             <button
-              v-if="rowHasHidden(row)"
               type="button"
-              class="btn-link wide"
-              @click="cleanRow(row)"
+              class="btn-link"
+              @click="loadRules"
             >
-              Take the unseen characters out
+              Try again
             </button>
           </div>
-        </li>
-      </ul>
-
-      <ContactFields
-        v-model:choice="contactChoice"
-        v-model:value="contactValue"
-        id-prefix="preset"
-        required
-        :errors="contactFaults"
-      >
-        A maintainer may need to ask you about a preset before it is added. Only maintainers see
-        this. It is never published and is deleted once your presets are approved or rejected.
-      </ContactFields>
-
-      <fieldset class="contact-fieldset">
-        <legend>License <span aria-hidden="true">*</span></legend>
-        <p class="contact-help">
-          Presets that come with Suhina are free for everyone to use, change and share, with no
-          conditions. Please send only presets you made yourself, and describe them in your own
-          words without the names of commercial products.
-        </p>
-        <label class="radio-option agree">
-          <input
-            v-model="agreed"
-            type="checkbox"
-            required
-            :aria-invalid="fieldErrors.cc0 && !agreed ? 'true' : undefined"
-            aria-describedby="preset-cc0-note"
-            @change="errorMessage = ''"
+          <p
+            v-for="message in fieldErrors.presets ?? []"
+            :key="message"
+            class="field-error"
           >
-          <span>
-            I made these presets, and I release them under
-            <a
-              href="https://creativecommons.org/publicdomain/zero/1.0/"
-              target="_blank"
-              rel="noreferrer"
-              class="link"
-            >CC0 1.0</a>.
-          </span>
-        </label>
-        <div id="preset-cc0-note">
-          <template v-if="!agreed">
+            {{ message }}
+          </p>
+          <div role="status">
             <p
-              v-for="message in fieldErrors.cc0 ?? []"
+              v-for="notice in notices"
+              :key="notice.fileName + notice.message"
+              :class="notice.refused ? 'field-error' : 'contact-help'"
+            >
+              <strong v-if="notice.fileName">{{ notice.fileName }}: </strong>{{ notice.message }}
+            </p>
+            <p
+              v-if="summary"
+              class="contact-help"
+            >
+              {{ summary }}
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset
+          v-if="rows.length > 1"
+          class="contact-fieldset"
+        >
+          <legend>For all presets</legend>
+          <p class="contact-help">
+            What you write here goes to every preset. You can still change one by itself below.
+          </p>
+          <div class="row-names">
+            <div class="field">
+              <label for="shared-author">Author</label>
+              <input
+                id="shared-author"
+                type="text"
+                autocomplete="off"
+                :value="sharedAuthor"
+                :maxlength="rules?.text.author"
+                @input="shareText('author', ($event.target as HTMLInputElement).value)"
+              >
+            </div>
+            <div class="field">
+              <label for="shared-artist">Artist name (optional)</label>
+              <input
+                id="shared-artist"
+                type="text"
+                autocomplete="off"
+                :value="sharedArtist"
+                :maxlength="rules?.text.artist"
+                @input="shareText('artist', ($event.target as HTMLInputElement).value)"
+              >
+            </div>
+          </div>
+        </fieldset>
+
+        <ul
+          v-if="rows.length"
+          class="preset-list"
+          aria-label="Chosen presets"
+        >
+          <li
+            v-for="(row, index) in rows"
+            :key="row.key"
+            class="preset-row"
+            :data-faulty="fileFaults(index).length ? '' : undefined"
+          >
+            <div class="preset-head">
+              <div class="preset-title">
+                <strong>{{ row.draft?.name.trim() || row.fileName }}</strong>
+                <span
+                  v-if="row.draft"
+                  class="contact-help"
+                >{{ deviceName(row) }}</span>
+                <span
+                  v-if="row.draft"
+                  :class="faults[index]?.length ? 'field-error' : 'contact-help'"
+                >{{ rowState(index) }}</span>
+              </div>
+              <div class="preset-actions">
+                <button
+                  v-if="row.draft"
+                  type="button"
+                  class="btn-link"
+                  :aria-expanded="open.has(row.key)"
+                  :aria-controls="`preset-${row.key}`"
+                  @click="toggle(row.key)"
+                >
+                  {{ open.has(row.key) ? 'Close' : 'Edit details' }}<span class="sr-only"> of {{ row.draft.name || row.fileName }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-link"
+                  data-remove
+                  @click="removeRow(index)"
+                >
+                  Remove<span class="sr-only"> {{ row.draft?.name || row.fileName }}</span>
+                </button>
+              </div>
+            </div>
+
+            <p
+              v-for="fault in fileFaults(index)"
+              :key="fault.message"
+              class="field-error"
+            >
+              {{ fault.message }}
+            </p>
+
+            <div
+              v-if="row.draft && rules && open.has(row.key)"
+              :id="`preset-${row.key}`"
+              class="preset-fields"
+            >
+              <div
+                v-for="field in (['name', 'author', 'artist', 'description', 'tags'] as const)"
+                :key="field"
+                class="field"
+                :class="{ wide: field === 'name' || field === 'description' || field === 'tags' }"
+              >
+                <label :for="`preset-${row.key}-${field}`">
+                  <template v-if="field === 'name'">Name <span aria-hidden="true">*</span></template>
+                  <template v-else-if="field === 'author'">Author <span aria-hidden="true">*</span></template>
+                  <template v-else-if="field === 'artist'">Artist name (optional)</template>
+                  <template v-else-if="field === 'description'">Description (optional)</template>
+                  <template v-else>Tags, with commas between them <span aria-hidden="true">*</span></template>
+                </label>
+                <textarea
+                  v-if="field === 'description'"
+                  :id="`preset-${row.key}-${field}`"
+                  rows="2"
+                  :value="row.draft.description"
+                  :maxlength="rules.text.description"
+                  placeholder="What it is for, and what to play through it"
+                  :aria-invalid="fieldFaults(index, field).length ? 'true' : undefined"
+                  :aria-describedby="`preset-${row.key}-${field}-note`"
+                  @input="edit(row, field, ($event.target as HTMLTextAreaElement).value)"
+                />
+                <input
+                  v-else
+                  :id="`preset-${row.key}-${field}`"
+                  type="text"
+                  autocomplete="off"
+                  :required="field !== 'artist'"
+                  :value="field === 'tags' ? row.tagText : row.draft[field]"
+                  :placeholder="field === 'tags' ? 'warm, pad, slow' : undefined"
+                  :aria-invalid="fieldFaults(index, field).length ? 'true' : undefined"
+                  :aria-describedby="`preset-${row.key}-${field}-note`"
+                  @input="edit(row, field, ($event.target as HTMLInputElement).value)"
+                >
+                <div :id="`preset-${row.key}-${field}-note`">
+                  <p
+                    v-if="field === 'artist'"
+                    class="contact-help"
+                  >
+                    Shown in Suhina in place of the author.
+                  </p>
+                  <p
+                    v-for="fault in fieldFaults(index, field)"
+                    :key="fault.message"
+                    class="field-error"
+                  >
+                    {{ fault.message }}
+                  </p>
+                </div>
+              </div>
+              <button
+                v-if="rowHasHidden(row)"
+                type="button"
+                class="btn-link wide"
+                @click="cleanRow(row)"
+              >
+                Take the unseen characters out
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <ContactFields
+          v-model:choice="contactChoice"
+          v-model:value="contactValue"
+          id-prefix="preset"
+          required
+          :errors="contactFaults"
+        >
+          A maintainer may need to ask you about a preset before it is added. Only maintainers see
+          this. It is never published and is deleted once your presets are approved or rejected.
+        </ContactFields>
+
+        <fieldset class="contact-fieldset">
+          <legend>License <span aria-hidden="true">*</span></legend>
+          <p class="contact-help">
+            Presets that come with Suhina are free for everyone to use, change and share, with no
+            conditions. Please send only presets you made yourself, and describe them in your own
+            words without the names of commercial products.
+          </p>
+          <label class="radio-option agree">
+            <input
+              v-model="agreed"
+              type="checkbox"
+              required
+              :aria-invalid="fieldErrors.cc0 && !agreed ? 'true' : undefined"
+              aria-describedby="preset-cc0-note"
+              @change="errorMessage = ''"
+            >
+            <span>
+              I made these presets, and I release them under
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                target="_blank"
+                rel="noreferrer"
+                class="link"
+              >CC0 1.0</a>.
+            </span>
+          </label>
+          <div id="preset-cc0-note">
+            <template v-if="!agreed">
+              <p
+                v-for="message in fieldErrors.cc0 ?? []"
+                :key="message"
+                class="field-error"
+              >
+                {{ message }}
+              </p>
+            </template>
+          </div>
+        </fieldset>
+
+        <div class="turnstile-box">
+          <div
+            v-if="turnstileSiteKey"
+            ref="turnstileHost"
+          />
+          <p
+            v-else
+            class="muted"
+          >
+            Verification widget is not configured in this build.
+          </p>
+          <template v-if="!turnstileToken">
+            <p
+              v-for="message in fieldErrors.turnstileToken ?? []"
               :key="message"
               class="field-error"
             >
@@ -595,39 +627,17 @@ onUnmounted(() => turnstile.showIn(null))
             </p>
           </template>
         </div>
-      </fieldset>
 
-      <div class="turnstile-box">
-        <div
-          v-if="turnstileSiteKey"
-          ref="turnstileHost"
-        />
-        <p
-          v-else
-          class="muted"
-        >
-          Verification widget is not configured in this build.
-        </p>
-        <template v-if="!turnstileToken">
-          <p
-            v-for="message in fieldErrors.turnstileToken ?? []"
-            :key="message"
-            class="field-error"
+        <div class="submit-row">
+          <button
+            type="submit"
+            class="btn-submit"
+            :disabled="submitting || reading || rulesState !== 'ready'"
           >
-            {{ message }}
-          </p>
-        </template>
-      </div>
-
-      <div class="submit-row">
-        <button
-          type="submit"
-          class="btn-submit"
-          :disabled="submitting || reading || rulesState !== 'ready'"
-        >
-          {{ submitting ? 'Sending…' : rows.length > 1 ? `Send ${rows.length} presets` : 'Send preset' }}
-        </button>
-      </div>
+            {{ submitting ? 'Sending…' : rows.length > 1 ? `Send ${rows.length} presets` : 'Send preset' }}
+          </button>
+        </div>
+      </fieldset>
     </form>
   </section>
 </template>
@@ -641,6 +651,25 @@ onUnmounted(() => turnstile.showIn(null))
 
 fieldset {
   min-width: 0;
+}
+
+.form-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-body:disabled {
+  opacity: 0.6;
+}
+
+/* The whole form is already lighter: the buttons need no lightening of their own. */
+.form-body:disabled button,
+.form-body:disabled .file-button {
+  opacity: 1;
 }
 
 .field {
