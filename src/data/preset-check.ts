@@ -557,6 +557,31 @@ export function readPreset(bytes: Uint8Array, rules: PresetRules): PresetReading
   return { draft, faults: textFaults(draft, device.id, rules) }
 }
 
+/** Reads back a file `writePreset` wrote. For files that passed the check once: it checks nothing. */
+export function readWritten(file: string): PresetDraft {
+  const root = parseStrictJson(file)
+  const fields = root.kind === 'object' ? root.entries : new Map<string, Json>()
+  const text = (field: string): string => {
+    const value = fields.get(field)
+    return value?.kind === 'string' || value?.kind === 'number' ? value.text : ''
+  }
+  const tags = fields.get('tags')
+  const params = fields.get('params')
+  return {
+    version: Number(text('version')),
+    device: text('device'),
+    role: text('role'),
+    name: text('name'),
+    author: text('author'),
+    artist: text('artist'),
+    description: text('description'),
+    tags: tags?.kind === 'list' ? tags.items.flatMap(tag => (tag.kind === 'string' ? [tag.text] : [])) : [],
+    params: params?.kind === 'object'
+      ? [...params.entries].map(([id, value]) => ({ id, value: value.kind === 'number' ? value.text : '' })) : [],
+    file: fields.has('file') ? text('file') : null,
+  }
+}
+
 /** The preset as a file: the known fields only, in one order, with the values as they were given. */
 export function writePreset(draft: PresetDraft): string {
   const quote = (text: string) => JSON.stringify(text.trim())

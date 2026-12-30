@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { FIXTURE_RULES, PRESET_CASES } from './preset-cases.ts'
 import {
-  checkPreset, hasHidden, nameClashes, parsePresetRules, presetFileName, readPreset, textFaults, withoutHidden, writePreset,
+  checkPreset, hasHidden, nameClashes, parsePresetRules, presetFileName, readPreset, readWritten, textFaults, withoutHidden, writePreset,
 } from './preset-check.ts'
 
 const rules = parsePresetRules(FIXTURE_RULES)
@@ -31,6 +31,7 @@ test('an accepted file is written back with the same values and reads the same a
     assert.deepEqual(JSON.parse(checked.text), before, name)
     const again = checkPreset(encode(checked.text), rules)
     assert.ok(again.ok && again.text === checked.text, name)
+    assert.deepEqual(readWritten(checked.text), checked.draft, name)
   }
 })
 
